@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Widget Lab</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Boogaloo&family=Nunito:wght@400;700;900&display=swap');
+
+  :root {
+    --bg: #f5f0e8;
+    --surface: #ffffff;
+    --text: #1a1a1a;
+    --text-soft: #666;
+    --accent1: #ff4d4d;
+    --accent2: #ffb800;
+    --accent3: #00c896;
+    --accent4: #4d79ff;
+    --shadow: 4px 4px 0px #1a1a1a;
+    --border: 2px solid #1a1a1a;
+    --radius: 16px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #1a1a2e;
+    --surface: #16213e;
+    --text: #f5f0e8;
+    --text-soft: #aaa;
+    --shadow: 4px 4px 0px #f5f0e8;
+    --border: 2px solid #f5f0e8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    width: 100%; height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Nunito', sans-serif;
+    transition: background 0.3s, color 0.3s;
+    overflow-x: hidden;
+  }
+
+  .app {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 20px 16px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .app-title {
+    font-family: 'Boogaloo', cursive;
+    font-size: 2.2rem;
+    letter-spacing: 1px;
+    text-align: center;
+    color: var(--text);
+  }
+
+  .app-title span {
+    color: var(--accent1);
+  }
+
+  /* CARD */
+  .card {
+    background: var(--surface);
+    border: var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px;
+    transition: background 0.3s, box-shadow 0.3s, border 0.3s;
+  }
+
+  .card-label {
+    font-size: 0.7rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    margin-bottom: 14px;
+  }
+
+  /* ── COUNTER ── */
+  .counter-display {
+    font-family: 'Boogaloo', cursive;
+    font-size: 5rem;
+    text-align: center;
+    line-height: 1;
+    color: var(--accent1);
+    margin: 10px 0;
+    transition: transform 0.1s;
+  }
+
+  .counter-display.bump {
+    transform: scale(1.2);
+  }
+
+  .counter-btns {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 14px;
+  }
+
+  .btn {
+    font-family: 'Boogaloo', cursive;
+    font-size: 1.6rem;
+    width: 60px; height: 60px;
+    border: var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    background: var(--accent2);
+    color: var(--text);
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.1s;
+    display: flex; align-items: center; justify-content: center;
+    user-select: none;
+  }
+
+  .btn:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0px #1a1a1a;
+  }
+
+  .btn.red { background: var(--accent1); color: #fff; }
+  .btn.green { background: var(--accent3); }
+  .btn.reset {
+    width: auto; padding: 0 20px;
+    font-size: 1rem;
+    background: var(--bg);
+  }
+
+  /* ── DARK MODE ── */
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .toggle-label {
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .toggle-emoji {
+    font-size: 2rem;
+  }
+
+  .toggle-switch {
+    position: relative;
+    width: 70px; height: 36px;
+    cursor: pointer;
+  }
+
+  .toggle-switch input { display: none; }
+
+  .toggle-track {
+    position: absolute;
+    inset: 0;
+    background: #ddd;
+    border: var(--border);
+    border-radius: 999px;
+    box-shadow: var(--shadow);
+    transition: background 0.3s;
+  }
+
+  .toggle-switch input:checked + .toggle-track {
+    background: var(--accent4);
+  }
+
+  .toggle-thumb {
+    position: absolute;
+    top: 3px; left: 4px;
+    width: 26px; height: 26px;
+    background: var(--text);
+    border-radius: 50%;
+    transition: transform 0.3s;
+  }
+
+  .toggle-switch input:checked ~ .toggle-thumb {
+    transform: translateX(33px);
+  }
+
+  /* ── DRAG & DROP ── */
+  .drag-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .drag-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--bg);
+    border: var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    cursor: grab;
+    transition: box-shadow 0.15s, transform 0.15s, background 0.3s;
+    box-shadow: 3px 3px 0 #1a1a1a;
+    user-select: none;
+    touch-action: none;
+  }
+
+  [data-theme="dark"] .drag-item {
+    box-shadow: 3px 3px 0 #f5f0e8;
+  }
+
+  .drag-item.dragging {
+    opacity: 0.5;
+    transform: scale(0.97);
+  }
+
+  .drag-item.over {
+    box-shadow: 0 0 0 3px var(--accent4);
+  }
+
+  .drag-handle {
+    font-size: 1.2rem;
+    color: var(--text-soft);
+  }
+
+  .drag-num {
+    font-family: 'Boogaloo', cursive;
+    font-size: 1.3rem;
+    color: var(--accent4);
+    min-width: 24px;
+  }
+
+  .drag-text {
+    font-weight: 700;
+    font-size: 1rem;
+    flex: 1;
+  }
+
+  /* ── TOGGLE BUTTONS ── */
+  .toggle-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .tog {
+    font-family: 'Boogaloo', cursive;
+    font-size: 1.1rem;
+    padding: 10px 18px;
+    border: var(--border);
+    border-radius: 999px;
+    box-shadow: var(--shadow);
+    background: var(--bg);
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+  }
+
+  .tog:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 #1a1a1a;
+  }
+
+  .tog.active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 #1a1a1a;
+  }
+
+  .tog[data-color="red"].active    { background: var(--accent1); color: #fff; }
+  .tog[data-color="yellow"].active { background: var(--accent2); color: #1a1a1a; }
+  .tog[data-color="green"].active  { background: var(--accent3); color: #1a1a1a; }
+  .tog[data-color="blue"].active   { background: var(--accent4); color: #fff; }
+
+  .tog-status {
+    margin-top: 14px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-soft);
+    min-height: 20px;
+  }
+
+  /* stagger load */
+  .card { opacity: 0; transform: translateY(16px); animation: fadeUp 0.4s forwards; }
+  .card:nth-child(1) { animation-delay: 0.1s; }
+  .card:nth-child(2) { animation-delay: 0.2s; }
+  .card:nth-child(3) { animation-delay: 0.3s; }
+  .card:nth-child(4) { animation-delay: 0.4s; }
+  .card:nth-child(5) { animation-delay: 0.5s; }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="app-title">Widget <span>Lab</span></div>
+
+  <!-- 1. COUNTER -->
+  <div class="card">
+    <div class="card-label">01 — Counter</div>
+    <div class="counter-display" id="counterVal">0</div>
+    <div class="counter-btns">
+      <button class="btn red" onclick="changeCount(-1)">−</button>
+      <button class="btn reset" onclick="changeCount(0, true)">Reset</button>
+      <button class="btn green" onclick="changeCount(1)">+</button>
+    </div>
+  </div>
+
+  <!-- 2. DARK MODE -->
+  <div class="card">
+    <div class="card-label">02 — Dark Mode</div>
+    <div class="toggle-row">
+      <div>
+        <div class="toggle-label" id="themeLabel">Light Mode</div>
+        <div style="font-size:0.85rem; color:var(--text-soft); margin-top:2px;">tap to switch</div>
+      </div>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span class="toggle-emoji" id="themeEmoji">☀️</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="darkToggle" onchange="toggleDark(this)">
+          <div class="toggle-track"></div>
+          <div class="toggle-thumb"></div>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. DRAG & DROP -->
+  <div class="card">
+    <div class="card-label">03 — Drag & Drop</div>
+    <div class="drag-list" id="dragList">
+      <div class="drag-item" draggable="true" data-index="0"><span class="drag-handle">⠿</span><span class="drag-num">1</span><span class="drag-text">Banana 🍌</span></div>
+      <div class="drag-item" draggable="true" data-index="1"><span class="drag-handle">⠿</span><span class="drag-num">2</span><span class="drag-text">Cherry 🍒</span></div>
+      <div class="drag-item" draggable="true" data-index="2"><span class="drag-handle">⠿</span><span class="drag-num">3</span><span class="drag-text">Watermelon 🍉</span></div>
+      <div class="drag-item" draggable="true" data-index="3"><span class="drag-handle">⠿</span><span class="drag-num">4</span><span class="drag-text">Peach 🍑</span></div>
+    </div>
+  </div>
+
+  <!-- 4. TOGGLE BUTTONS -->
+  <div class="card">
+    <div class="card-label">04 — Toggle Buttons</div>
+    <div class="toggle-btns">
+      <button class="tog" data-color="red"   onclick="toggleBtn(this)">🔥 Fire</button>
+      <button class="tog" data-color="yellow" onclick="toggleBtn(this)">⚡ Zap</button>
+      <button class="tog" data-color="green"  onclick="toggleBtn(this)">🌿 Chill</button>
+      <button class="tog" data-color="blue"   onclick="toggleBtn(this)">💧 Flow</button>
+    </div>
+    <div class="tog-status" id="togStatus">Nothing selected</div>
+  </div>
+
+</div>
+
+<script>
+// ── COUNTER ──
+let count = 0;
+function changeCount(delta, reset) {
+  count = reset ? 0 : count + delta;
+  const el = document.getElementById('counterVal');
+  el.textContent = count;
+  el.classList.remove('bump');
+  void el.offsetWidth;
+  el.classList.add('bump');
+  setTimeout(() => el.classList.remove('bump'), 150);
+  el.style.color = count < 0 ? 'var(--accent1)' : count === 0 ? 'var(--accent1)' : 'var(--accent3)';
+  if (count === 0) el.style.color = 'var(--accent1)';
+}
+
+// ── DARK MODE ──
+function toggleDark(cb) {
+  document.documentElement.setAttribute('data-theme', cb.checked ? 'dark' : '');
+  document.getElementById('themeLabel').textContent = cb.checked ? 'Dark Mode' : 'Light Mode';
+  document.getElementById('themeEmoji').textContent = cb.checked ? '🌙' : '☀️';
+}
+
+// ── DRAG & DROP ──
+const list = document.getElementById('dragList');
+let dragSrc = null;
+
+function initDrag() {
+  const items = list.querySelectorAll('.drag-item');
+  items.forEach(item => {
+    item.addEventListener('dragstart', e => {
+      dragSrc = item;
+      setTimeout(() => item.classList.add('dragging'), 0);
+      e.dataTransfer.effectAllowed = 'move';
+    });
+    item.addEventListener('dragend', () => {
+      item.classList.remove('dragging');
+      list.querySelectorAll('.drag-item').forEach(i => i.classList.remove('over'));
+      renumber();
+    });
+    item.addEventListener('dragover', e => {
+      e.preventDefault();
+      list.querySelectorAll('.drag-item').forEach(i => i.classList.remove('over'));
+      item.classList.add('over');
+    });
+    item.addEventListener('drop', e => {
+      e.preventDefault();
+      if (dragSrc !== item) {
+        const allItems = [...list.querySelectorAll('.drag-item')];
+        const srcIdx = allItems.indexOf(dragSrc);
+        const tgtIdx = allItems.indexOf(item);
+        if (srcIdx < tgtIdx) list.insertBefore(dragSrc, item.nextSibling);
+        else list.insertBefore(dragSrc, item);
+      }
+    });
+
+    // Touch support
+    let touchStartY = 0, clone = null;
+    item.addEventListener('touchstart', e => {
+      dragSrc = item;
+      touchStartY = e.touches[0].clientY;
+      item.classList.add('dragging');
+    }, { passive: true });
+
+    item.addEventListener('touchmove', e => {
+      e.preventDefault();
+      const touch = e.touches[0];
+      const el = document.elementFromPoint(touch.clientX, touch.clientY);
+      const target = el ? el.closest('.drag-item') : null;
+      list.querySelectorAll('.drag-item').forEach(i => i.classList.remove('over'));
+      if (target && target !== dragSrc) target.classList.add('over');
+    }, { passive: false });
+
+    item.addEventListener('touchend', e => {
+      const touch = e.changedTouches[0];
+      const el = document.elementFromPoint(touch.clientX, touch.clientY);
+      const target = el ? el.closest('.drag-item') : null;
+      if (target && target !== dragSrc) {
+        const allItems = [...list.querySelectorAll('.drag-item')];
+        const srcIdx = allItems.indexOf(dragSrc);
+        const tgtIdx = allItems.indexOf(target);
+        if (srcIdx < tgtIdx) list.insertBefore(dragSrc, target.nextSibling);
+        else list.insertBefore(dragSrc, target);
+      }
+      item.classList.remove('dragging');
+      list.querySelectorAll('.drag-item').forEach(i => i.classList.remove('over'));
+      renumber();
+    });
+  });
+}
+
+function renumber() {
+  list.querySelectorAll('.drag-item').forEach((item, i) => {
+    item.querySelector('.drag-num').textContent = i + 1;
+  });
+}
+
+initDrag();
+
+// ── TOGGLE BUTTONS ──
+function toggleBtn(btn) {
+  btn.classList.toggle('active');
+  updateTogStatus();
+}
+
+function updateTogStatus() {
+  const active = [...document.querySelectorAll('.tog.active')].map(b => b.textContent.trim());
+  const status = document.getElementById('togStatus');
+  status.textContent = active.length ? 'Active: ' + active.join(', ') : 'Nothing selected';
+}
+</script>
+</body>
+</html>
