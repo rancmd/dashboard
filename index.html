@@ -8,397 +8,232 @@
 <meta name="mobile-web-app-capable" content="yes">
 <title>Widget Lab</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;600;700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap');
-
-:root {
-  --bg: #f2f2f7;
-  --card: rgba(255,255,255,0.85);
-  --card-border: rgba(255,255,255,0.6);
-  --text: #1c1c1e;
-  --text2: #6c6c70;
-  --text3: #aeaeb2;
-  --blue:  #0a84ff;
-  --green: #30d158;
-  --red:   #ff453a;
-  --yellow:#ffd60a;
-  --orange:#ff9f0a;
-  --purple:#bf5af2;
-  --teal:  #5ac8fa;
-  --blur: blur(20px);
-  --radius: 22px;
-  --radius-sm: 14px;
-  --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
-}
-
-[data-theme="dark"] {
-  --bg: #000000;
-  --card: rgba(28,28,30,0.9);
-  --card-border: rgba(255,255,255,0.08);
-  --text: #ffffff;
-  --text2: #aeaeb2;
-  --text3: #636366;
-}
 
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
 html, body {
   width: 100%; height: 100%;
-  background: var(--bg);
-  color: var(--text);
   font-family: 'DM Sans', -apple-system, sans-serif;
-  transition: background var(--transition), color var(--transition);
   overflow-x: hidden;
 }
 
-/* animated bg gradient */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background: radial-gradient(ellipse at 20% 20%, rgba(10,132,255,0.08) 0%, transparent 60%),
-              radial-gradient(ellipse at 80% 80%, rgba(48,209,88,0.06) 0%, transparent 60%),
-              radial-gradient(ellipse at 60% 10%, rgba(191,90,242,0.05) 0%, transparent 50%);
-  pointer-events: none;
-  animation: bgShift 8s ease-in-out infinite alternate;
-}
-
-[data-theme="dark"] body::before {
-  background: radial-gradient(ellipse at 20% 20%, rgba(10,132,255,0.12) 0%, transparent 60%),
-              radial-gradient(ellipse at 80% 80%, rgba(48,209,88,0.08) 0%, transparent 60%),
-              radial-gradient(ellipse at 60% 10%, rgba(191,90,242,0.08) 0%, transparent 50%);
-}
-
-@keyframes bgShift {
-  from { transform: scale(1) rotate(0deg); }
-  to   { transform: scale(1.1) rotate(3deg); }
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background:
+    radial-gradient(ellipse at 0% 0%,   #ff6fd8 0%, transparent 50%),
+    radial-gradient(ellipse at 100% 0%,  #3813c2 0%, transparent 50%),
+    radial-gradient(ellipse at 100% 100%, #00c6ff 0%, transparent 50%),
+    radial-gradient(ellipse at 0% 100%,  #4ade80 0%, transparent 50%),
+    #1a0533;
 }
 
 .app {
   min-height: 100vh;
   min-height: 100dvh;
-  padding: 56px 16px 40px;
+  padding: 52px 16px 36px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  position: relative;
+  gap: 16px;
 }
 
 /* header */
 .header {
+  padding: 0 4px 4px;
+}
+.header-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.3px;
+}
+.header-sub {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.5);
+  font-weight: 400;
+  margin-top: 2px;
+}
+
+/* GLASS CARD */
+.card {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 24px;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  padding: 20px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.2);
+}
+
+.card-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 4px;
-  margin-bottom: 4px;
+  margin-bottom: 16px;
 }
 
-.header-title {
-  font-size: 1.9rem;
-  font-weight: 700;
-  letter-spacing: -0.5px;
-  color: var(--text);
-}
-
-.header-dot {
-  width: 10px; height: 10px;
-  border-radius: 50%;
-  background: var(--green);
-  box-shadow: 0 0 8px var(--green);
-  animation: pulse 2s ease-in-out infinite;
-}
-
-@keyframes pulse {
-  0%,100% { opacity: 1; transform: scale(1); }
-  50%      { opacity: 0.5; transform: scale(0.8); }
-}
-
-/* 2x2 grid */
-.grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-/* CARD */
-.card {
-  background: var(--card);
-  border: 1px solid var(--card-border);
-  border-radius: var(--radius);
-  backdrop-filter: var(--blur);
-  -webkit-backdrop-filter: var(--blur);
-  padding: 18px;
-  transition: background var(--transition), border var(--transition);
-  position: relative;
-  overflow: hidden;
-  opacity: 0;
-  transform: scale(0.95) translateY(10px);
-  animation: cardIn 0.5s cubic-bezier(0.34,1.56,0.64,1) forwards;
-  aspect-ratio: 1 / 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.card:nth-child(1) { animation-delay: 0.05s; }
-.card:nth-child(2) { animation-delay: 0.12s; }
-.card:nth-child(3) { animation-delay: 0.19s; }
-.card:nth-child(4) { animation-delay: 0.26s; }
-
-@keyframes cardIn {
-  to { opacity: 1; transform: scale(1) translateY(0); }
-}
-
-.card-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-}
-
-.card-label {
+.card-title {
   font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.5px;
-  color: var(--text2);
+  letter-spacing: 1px;
   text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
 }
 
-/* ICON */
-.icon {
-  width: 36px; height: 36px;
-  border-radius: 10px;
+.card-icon {
+  width: 32px; height: 32px;
+  border-radius: 9px;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.2);
   display: flex; align-items: center; justify-content: center;
-  font-size: 1.2rem;
-  flex-shrink: 0;
+  font-size: 1rem;
 }
-
-.icon-blue   { background: rgba(10,132,255,0.15); }
-.icon-green  { background: rgba(48,209,88,0.15); }
-.icon-yellow { background: rgba(255,214,10,0.15); }
-.icon-purple { background: rgba(191,90,242,0.15); }
 
 /* ── COUNTER ── */
-.counter-val {
-  font-size: 3.8rem;
+.counter-num {
+  font-size: 5rem;
   font-weight: 700;
-  letter-spacing: -2px;
+  letter-spacing: -3px;
+  color: #fff;
+  text-align: center;
   line-height: 1;
-  color: var(--blue);
-  transition: transform 0.15s cubic-bezier(0.34,1.56,0.64,1), color 0.3s;
+  margin: 4px 0 20px;
+  transition: transform 0.12s cubic-bezier(0.34,1.56,0.64,1);
+}
+.counter-num.bump { transform: scale(1.12); }
+
+.btn-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.btn-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
 }
 
-.counter-val.bump { transform: scale(1.15); }
-
-.counter-btns {
-  display: flex;
-  gap: 8px;
-}
-
-.c-btn {
-  flex: 1;
-  height: 38px;
-  border: none;
-  border-radius: 10px;
-  font-size: 1.3rem;
+.glass-btn {
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 14px;
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
   font-weight: 600;
+  padding: 14px 0;
   cursor: pointer;
-  transition: transform 0.12s, opacity 0.12s;
+  transition: background 0.15s, transform 0.12s;
   display: flex; align-items: center; justify-content: center;
+  gap: 6px;
 }
-.c-btn:active { transform: scale(0.92); opacity: 0.7; }
-.c-btn.minus { background: rgba(255,69,58,0.15); color: var(--red); }
-.c-btn.plus  { background: rgba(48,209,88,0.15);  color: var(--green); }
-.c-btn.rst   { background: rgba(108,108,112,0.12); color: var(--text2); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.3px; }
+.glass-btn:active {
+  background: rgba(255,255,255,0.25);
+  transform: scale(0.95);
+}
+.glass-btn.accent-red    { background: rgba(255,69,58,0.35);   border-color: rgba(255,69,58,0.4); }
+.glass-btn.accent-green  { background: rgba(48,209,88,0.3);    border-color: rgba(48,209,88,0.4); }
+.glass-btn.accent-blue   { background: rgba(10,132,255,0.3);   border-color: rgba(10,132,255,0.4); }
+.glass-btn.accent-yellow { background: rgba(255,214,10,0.25);  border-color: rgba(255,214,10,0.4); }
+.glass-btn.sm { font-size: 0.82rem; padding: 12px 0; }
+
+/* counter big buttons */
+.glass-btn.big {
+  font-size: 1.6rem;
+  padding: 16px 0;
+  border-radius: 16px;
+}
 
 /* ── DARK MODE ── */
-.theme-icon-wrap {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex: 1;
-}
-
-.theme-big-icon {
-  font-size: 3.5rem;
-  transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1), filter 0.4s;
-  animation: floatIcon 3s ease-in-out infinite;
-  cursor: pointer;
-}
-
-@keyframes floatIcon {
-  0%,100% { transform: translateY(0); }
-  50%      { transform: translateY(-6px); }
-}
-
-.theme-toggle-row {
+.theme-display {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 16px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+.theme-emoji { font-size: 2.2rem; }
+.theme-info { }
+.theme-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+}
+.theme-hint {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.45);
+  margin-top: 2px;
 }
 
-.theme-state-label {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text2);
+/* pill */
+.pill-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
-
-/* pill toggle */
+.pill-label {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.5);
+  font-weight: 500;
+}
 .pill {
-  width: 48px; height: 28px;
+  width: 52px; height: 30px;
   border-radius: 999px;
-  background: var(--text3);
+  background: rgba(255,255,255,0.2);
+  border: 1px solid rgba(255,255,255,0.3);
   position: relative;
   cursor: pointer;
-  transition: background var(--transition);
-  flex-shrink: 0;
+  transition: background 0.25s;
 }
-.pill.on { background: var(--blue); }
+.pill.on { background: rgba(10,132,255,0.7); border-color: rgba(10,132,255,0.8); }
 .pill-thumb {
   position: absolute;
   top: 3px; left: 3px;
   width: 22px; height: 22px;
   border-radius: 50%;
   background: #fff;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.3);
-  transition: transform var(--transition);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  transition: transform 0.25s cubic-bezier(0.4,0,0.2,1);
 }
-.pill.on .pill-thumb { transform: translateX(20px); }
+.pill.on .pill-thumb { transform: translateX(22px); }
 
 /* ── DRAG & DROP ── */
 .drag-list {
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  flex: 1;
-  justify-content: center;
+  gap: 8px;
 }
-
 .drag-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  background: rgba(120,120,128,0.08);
-  border-radius: 10px;
-  padding: 8px 10px;
+  gap: 10px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 13px;
+  padding: 11px 14px;
   cursor: grab;
-  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
   user-select: none;
   touch-action: none;
+  transition: background 0.15s, transform 0.15s;
 }
-
-.drag-item.dragging {
-  opacity: 0.4;
-  transform: scale(0.97);
-}
-
-.drag-item.over {
-  background: rgba(10,132,255,0.12);
-  transform: scale(1.02);
-}
-
-.drag-grip {
-  color: var(--text3);
-  font-size: 0.9rem;
-  line-height: 1;
-}
-
-.drag-emoji { font-size: 1rem; }
-.drag-text  { font-size: 0.82rem; font-weight: 600; color: var(--text); flex: 1; }
-.drag-num   { font-size: 0.72rem; font-weight: 700; color: var(--text3); }
+.drag-item.dragging { opacity: 0.35; transform: scale(0.97); }
+.drag-item.over     { background: rgba(255,255,255,0.22); transform: scale(1.02); }
+.drag-grip  { color: rgba(255,255,255,0.35); font-size: 1rem; }
+.drag-emoji { font-size: 1.1rem; }
+.drag-name  { flex: 1; font-size: 0.9rem; font-weight: 600; color: #fff; }
+.drag-pos   { font-size: 0.72rem; font-weight: 700; color: rgba(255,255,255,0.35); }
 
 /* ── TOGGLE BUTTONS ── */
-.tog-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  flex: 1;
-  align-content: center;
-}
-
-.tog {
-  border: none;
-  border-radius: 12px;
-  padding: 10px 6px;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-  transition: transform 0.15s cubic-bezier(0.34,1.56,0.64,1), opacity 0.15s;
-  background: rgba(120,120,128,0.1);
-  position: relative;
-  overflow: hidden;
-}
-
-.tog:active { transform: scale(0.92); }
-
-.tog.active { opacity: 1; }
-.tog:not(.active) { opacity: 0.5; }
-
-.tog-emoji { font-size: 1.4rem; }
-.tog-label { font-size: 0.68rem; font-weight: 700; color: var(--text); letter-spacing: 0.3px; }
-
-.tog[data-color="red"].active    { background: rgba(255,69,58,0.2); }
-.tog[data-color="green"].active  { background: rgba(48,209,88,0.2); }
-.tog[data-color="blue"].active   { background: rgba(10,132,255,0.2); }
-.tog[data-color="yellow"].active { background: rgba(255,214,10,0.2); }
-
-/* ripple on toggle */
-.tog .ripple {
-  position: absolute;
-  border-radius: 50%;
-  transform: scale(0);
-  animation: rippleAnim 0.5s linear;
-  background: rgba(255,255,255,0.25);
-}
-
-@keyframes rippleAnim {
-  to { transform: scale(4); opacity: 0; }
-}
-
-/* active indicator dot */
-.tog.active::after {
-  content: '';
-  position: absolute;
-  bottom: 5px; right: 5px;
-  width: 5px; height: 5px;
-  border-radius: 50%;
-  background: currentColor;
-  opacity: 0.6;
-}
-
-/* loop animation — scanning line on drag card */
-.card-scan::before {
-  content: '';
-  position: absolute;
-  left: 0; right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(10,132,255,0.3), transparent);
-  animation: scanLine 3s linear infinite;
-  pointer-events: none;
-}
-
-@keyframes scanLine {
-  from { top: 0%; opacity: 0; }
-  10%  { opacity: 1; }
-  90%  { opacity: 1; }
-  to   { top: 100%; opacity: 0; }
-}
-
-/* breathing glow on counter */
-.card-glow::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: var(--radius);
-  box-shadow: inset 0 0 30px rgba(10,132,255,0.04);
-  animation: breathe 4s ease-in-out infinite;
-  pointer-events: none;
-}
-
-@keyframes breathe {
-  0%,100% { box-shadow: inset 0 0 30px rgba(10,132,255,0.04); }
-  50%      { box-shadow: inset 0 0 30px rgba(10,132,255,0.12); }
+.tog-status {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.45);
+  margin-top: 10px;
+  text-align: center;
+  min-height: 18px;
 }
 </style>
 </head>
@@ -406,72 +241,74 @@ body::before {
 <div class="app">
 
   <div class="header">
-    <div class="header-title">Widgets</div>
-    <div class="header-dot"></div>
+    <div class="header-title">Widget Lab</div>
+    <div class="header-sub">4 interactive widgets</div>
   </div>
 
-  <div class="grid">
-
-    <!-- 1. COUNTER -->
-    <div class="card card-glow" id="counterCard">
-      <div class="card-top">
-        <div class="card-label">Counter</div>
-        <div class="icon icon-blue">🔢</div>
-      </div>
-      <div class="counter-val" id="counterVal">0</div>
-      <div class="counter-btns">
-        <button class="c-btn minus" onclick="changeCount(-1)">−</button>
-        <button class="c-btn rst"   onclick="changeCount(0,true)">RST</button>
-        <button class="c-btn plus"  onclick="changeCount(1)">+</button>
-      </div>
+  <!-- 1. COUNTER -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Counter</div>
+      <div class="card-icon">🔢</div>
     </div>
-
-    <!-- 2. DARK MODE -->
-    <div class="card" id="themeCard">
-      <div class="card-top">
-        <div class="card-label">Appearance</div>
-        <div class="icon icon-yellow">🌓</div>
-      </div>
-      <div class="theme-icon-wrap" onclick="toggleDark()">
-        <div class="theme-big-icon" id="themeIcon">☀️</div>
-      </div>
-      <div class="theme-toggle-row">
-        <span class="theme-state-label" id="themeLabel">Light</span>
-        <div class="pill" id="pill" onclick="toggleDark()">
-          <div class="pill-thumb"></div>
-        </div>
-      </div>
+    <div class="counter-num" id="counterVal">0</div>
+    <div class="btn-grid-3">
+      <button class="glass-btn big accent-red"   onclick="changeCount(-1)">−</button>
+      <button class="glass-btn sm"               onclick="changeCount(0,true)">Reset</button>
+      <button class="glass-btn big accent-green" onclick="changeCount(1)">+</button>
     </div>
-
-    <!-- 3. DRAG & DROP -->
-    <div class="card card-scan">
-      <div class="card-top">
-        <div class="card-label">Reorder</div>
-        <div class="icon icon-purple">⠿</div>
-      </div>
-      <div class="drag-list" id="dragList">
-        <div class="drag-item" draggable="true"><span class="drag-grip">⠿</span><span class="drag-emoji">🍌</span><span class="drag-text">Banana</span><span class="drag-num">1</span></div>
-        <div class="drag-item" draggable="true"><span class="drag-grip">⠿</span><span class="drag-emoji">🍒</span><span class="drag-text">Cherry</span><span class="drag-num">2</span></div>
-        <div class="drag-item" draggable="true"><span class="drag-grip">⠿</span><span class="drag-emoji">🍉</span><span class="drag-text">Melon</span><span class="drag-num">3</span></div>
-        <div class="drag-item" draggable="true"><span class="drag-grip">⠿</span><span class="drag-emoji">🍑</span><span class="drag-text">Peach</span><span class="drag-num">4</span></div>
-      </div>
-    </div>
-
-    <!-- 4. TOGGLE BUTTONS -->
-    <div class="card">
-      <div class="card-top">
-        <div class="card-label">Toggles</div>
-        <div class="icon icon-green">⚡</div>
-      </div>
-      <div class="tog-grid">
-        <button class="tog active" data-color="red"    onclick="toggleBtn(this)"><span class="tog-emoji">🔥</span><span class="tog-label">Fire</span></button>
-        <button class="tog"        data-color="green"  onclick="toggleBtn(this)"><span class="tog-emoji">🌿</span><span class="tog-label">Chill</span></button>
-        <button class="tog"        data-color="blue"   onclick="toggleBtn(this)"><span class="tog-emoji">💧</span><span class="tog-label">Flow</span></button>
-        <button class="tog"        data-color="yellow" onclick="toggleBtn(this)"><span class="tog-emoji">⚡</span><span class="tog-label">Zap</span></button>
-      </div>
-    </div>
-
   </div>
+
+  <!-- 2. APPEARANCE -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Appearance</div>
+      <div class="card-icon">🌓</div>
+    </div>
+    <div class="theme-display">
+      <div>
+        <div class="theme-name" id="themeName">Light Mode</div>
+        <div class="theme-hint">tap toggle to switch</div>
+      </div>
+      <div class="theme-emoji" id="themeEmoji">☀️</div>
+    </div>
+    <div class="pill-wrap">
+      <span class="pill-label">Dark</span>
+      <div class="pill" id="pill" onclick="toggleDark()">
+        <div class="pill-thumb"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. REORDER -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Drag & Drop</div>
+      <div class="card-icon">↕️</div>
+    </div>
+    <div class="drag-list" id="dragList">
+      <div class="drag-item" draggable="true"><span class="drag-grip">⠿</span><span class="drag-emoji">🍌</span><span class="drag-name">Banana</span><span class="drag-pos">1</span></div>
+      <div class="drag-item" draggable="true"><span class="drag-grip">⠿</span><span class="drag-emoji">🍒</span><span class="drag-name">Cherry</span><span class="drag-pos">2</span></div>
+      <div class="drag-item" draggable="true"><span class="drag-grip">⠿</span><span class="drag-emoji">🍉</span><span class="drag-name">Melon</span><span class="drag-pos">3</span></div>
+      <div class="drag-item" draggable="true"><span class="drag-grip">⠿</span><span class="drag-emoji">🍑</span><span class="drag-name">Peach</span><span class="drag-pos">4</span></div>
+    </div>
+  </div>
+
+  <!-- 4. TOGGLES -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Toggle Buttons</div>
+      <div class="card-icon">⚡</div>
+    </div>
+    <div class="btn-grid-2">
+      <button class="glass-btn accent-red"    data-color="red"    onclick="toggleBtn(this)">🔥 Fire</button>
+      <button class="glass-btn accent-green"  data-color="green"  onclick="toggleBtn(this)">🌿 Chill</button>
+      <button class="glass-btn accent-blue"   data-color="blue"   onclick="toggleBtn(this)">💧 Flow</button>
+      <button class="glass-btn accent-yellow" data-color="yellow" onclick="toggleBtn(this)">⚡ Zap</button>
+    </div>
+    <div class="tog-status" id="togStatus">Nothing active</div>
+  </div>
+
 </div>
 
 <script>
@@ -481,101 +318,119 @@ function changeCount(delta, reset) {
   count = reset ? 0 : count + delta;
   const el = document.getElementById('counterVal');
   el.textContent = count;
-  el.style.color = count < 0 ? 'var(--red)' : count === 0 ? 'var(--blue)' : 'var(--green)';
   el.classList.remove('bump');
   void el.offsetWidth;
   el.classList.add('bump');
-  setTimeout(() => el.classList.remove('bump'), 200);
+  setTimeout(() => el.classList.remove('bump'), 180);
 }
 
 // ── DARK MODE ──
 let dark = false;
 function toggleDark() {
   dark = !dark;
-  document.documentElement.setAttribute('data-theme', dark ? 'dark' : '');
-  document.getElementById('themeIcon').textContent = dark ? '🌙' : '☀️';
-  document.getElementById('themeLabel').textContent = dark ? 'Dark' : 'Light';
+  document.getElementById('themeName').textContent  = dark ? 'Dark Mode'  : 'Light Mode';
+  document.getElementById('themeEmoji').textContent = dark ? '🌙' : '☀️';
   const pill = document.getElementById('pill');
   dark ? pill.classList.add('on') : pill.classList.remove('on');
+  // shift bg for dark feel
+  document.body.style.background = dark
+    ? 'radial-gradient(ellipse at 0% 0%, #1a0040 0%, transparent 50%), radial-gradient(ellipse at 100% 0%, #0a0020 0%, transparent 50%), radial-gradient(ellipse at 100% 100%, #001030 0%, transparent 50%), radial-gradient(ellipse at 0% 100%, #000820 0%, transparent 50%), #050010'
+    : '';
 }
 
 // ── DRAG & DROP ──
 const list = document.getElementById('dragList');
-let dragSrc = null;
+let dragSrc = null, touchTarget = null;
 
-function initDrag() {
-  const items = () => list.querySelectorAll('.drag-item');
+list.addEventListener('dragstart', e => {
+  dragSrc = e.target.closest('.drag-item');
+  setTimeout(() => dragSrc && dragSrc.classList.add('dragging'), 0);
+});
+list.addEventListener('dragend', () => {
+  list.querySelectorAll('.drag-item').forEach(i => i.classList.remove('dragging','over'));
+  renumber();
+});
+list.addEventListener('dragover', e => {
+  e.preventDefault();
+  const t = e.target.closest('.drag-item');
+  list.querySelectorAll('.drag-item').forEach(i => i.classList.remove('over'));
+  if (t && t !== dragSrc) t.classList.add('over');
+});
+list.addEventListener('drop', e => {
+  e.preventDefault();
+  const t = e.target.closest('.drag-item');
+  if (t && dragSrc && t !== dragSrc) {
+    const all = [...list.querySelectorAll('.drag-item')];
+    all.indexOf(dragSrc) < all.indexOf(t)
+      ? list.insertBefore(dragSrc, t.nextSibling)
+      : list.insertBefore(dragSrc, t);
+  }
+});
 
-  list.addEventListener('dragstart', e => {
-    dragSrc = e.target.closest('.drag-item');
-    setTimeout(() => dragSrc && dragSrc.classList.add('dragging'), 0);
-  });
-  list.addEventListener('dragend', () => {
-    items().forEach(i => i.classList.remove('dragging', 'over'));
-    renumber();
-  });
-  list.addEventListener('dragover', e => {
-    e.preventDefault();
-    const target = e.target.closest('.drag-item');
-    items().forEach(i => i.classList.remove('over'));
-    if (target && target !== dragSrc) target.classList.add('over');
-  });
-  list.addEventListener('drop', e => {
-    e.preventDefault();
-    const target = e.target.closest('.drag-item');
-    if (target && dragSrc && target !== dragSrc) {
-      const all = [...items()];
-      const si = all.indexOf(dragSrc), ti = all.indexOf(target);
-      si < ti ? list.insertBefore(dragSrc, target.nextSibling) : list.insertBefore(dragSrc, target);
-    }
-  });
+list.addEventListener('touchstart', e => {
+  dragSrc = e.target.closest('.drag-item');
+  if (dragSrc) dragSrc.classList.add('dragging');
+}, { passive: true });
 
-  // Touch
-  let touchTarget = null;
-  list.addEventListener('touchstart', e => {
-    dragSrc = e.target.closest('.drag-item');
-    if (dragSrc) dragSrc.classList.add('dragging');
-  }, { passive: true });
+list.addEventListener('touchmove', e => {
+  if (!dragSrc) return;
+  e.preventDefault();
+  const touch = e.touches[0];
+  const el = document.elementFromPoint(touch.clientX, touch.clientY);
+  const t = el && el.closest('.drag-item');
+  list.querySelectorAll('.drag-item').forEach(i => i.classList.remove('over'));
+  if (t && t !== dragSrc) { t.classList.add('over'); touchTarget = t; }
+  else touchTarget = null;
+}, { passive: false });
 
-  list.addEventListener('touchmove', e => {
-    if (!dragSrc) return;
-    e.preventDefault();
-    const t = e.touches[0];
-    const el = document.elementFromPoint(t.clientX, t.clientY);
-    const target = el && el.closest('.drag-item');
-    items().forEach(i => i.classList.remove('over'));
-    if (target && target !== dragSrc) { target.classList.add('over'); touchTarget = target; }
-  }, { passive: false });
-
-  list.addEventListener('touchend', () => {
-    if (dragSrc && touchTarget && touchTarget !== dragSrc) {
-      const all = [...items()];
-      const si = all.indexOf(dragSrc), ti = all.indexOf(touchTarget);
-      si < ti ? list.insertBefore(dragSrc, touchTarget.nextSibling) : list.insertBefore(dragSrc, touchTarget);
-    }
-    items().forEach(i => i.classList.remove('dragging', 'over'));
-    dragSrc = null; touchTarget = null;
-    renumber();
-  });
-}
+list.addEventListener('touchend', () => {
+  if (dragSrc && touchTarget && touchTarget !== dragSrc) {
+    const all = [...list.querySelectorAll('.drag-item')];
+    all.indexOf(dragSrc) < all.indexOf(touchTarget)
+      ? list.insertBefore(dragSrc, touchTarget.nextSibling)
+      : list.insertBefore(dragSrc, touchTarget);
+  }
+  list.querySelectorAll('.drag-item').forEach(i => i.classList.remove('dragging','over'));
+  dragSrc = null; touchTarget = null;
+  renumber();
+});
 
 function renumber() {
   list.querySelectorAll('.drag-item').forEach((item, i) => {
-    item.querySelector('.drag-num').textContent = i + 1;
+    item.querySelector('.drag-pos').textContent = i + 1;
   });
 }
 
-initDrag();
-
 // ── TOGGLE BUTTONS ──
+const activeColors = {
+  red:    'rgba(255,69,58,0.5)',
+  green:  'rgba(48,209,88,0.45)',
+  blue:   'rgba(10,132,255,0.5)',
+  yellow: 'rgba(255,214,10,0.4)',
+};
+const baseColors = {
+  red:    'rgba(255,69,58,0.35)',
+  green:  'rgba(48,209,88,0.3)',
+  blue:   'rgba(10,132,255,0.3)',
+  yellow: 'rgba(255,214,10,0.25)',
+};
+
 function toggleBtn(btn) {
-  btn.classList.toggle('active');
-  // ripple
-  const r = document.createElement('span');
-  r.className = 'ripple';
-  r.style.cssText = `width:60px;height:60px;left:50%;top:50%;margin:-30px 0 0 -30px`;
-  btn.appendChild(r);
-  setTimeout(() => r.remove(), 600);
+  const color = btn.dataset.color;
+  const isOn = btn.dataset.on === '1';
+  btn.dataset.on = isOn ? '0' : '1';
+  btn.style.background = isOn ? baseColors[color] : activeColors[color];
+  btn.style.boxShadow  = isOn ? '' : `0 0 18px ${activeColors[color]}`;
+  btn.style.transform  = isOn ? '' : 'scale(1.03)';
+  updateTogStatus();
+}
+
+function updateTogStatus() {
+  const labels = [...document.querySelectorAll('[data-color]')]
+    .filter(b => b.dataset.on === '1')
+    .map(b => b.textContent.trim());
+  document.getElementById('togStatus').textContent =
+    labels.length ? 'Active: ' + labels.join(' · ') : 'Nothing active';
 }
 </script>
 </body>
