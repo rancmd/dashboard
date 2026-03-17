@@ -2,437 +2,990 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="mobile-web-app-capable" content="yes">
-<title>Widget Lab</title>
+<meta name="theme-color" content="#c084fc">
+<title>Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-* {
-  box-sizing: border-box; margin: 0; padding: 0;
-  -webkit-tap-highlight-color: transparent;
-  user-select: none;
-  -webkit-user-select: none;
-}
+  :root {
+    --pink: #f472b6;
+    --purple: #a855f7;
+    --violet: #7c3aed;
+    --soft-white: rgba(255,255,255,0.85);
+    --card-bg: rgba(255,255,255,0.45);
+    --card-border: rgba(255,255,255,0.75);
+    --text-dark: #3b1f5e;
+    --text-mid: #6b47a0;
+    --text-light: #a480c8;
+    --inner-glow: inset 0 0 0 1.5px rgba(255,255,255,0.8), inset 0 2px 8px rgba(255,255,255,0.5);
+    --shadow: 0 8px 32px rgba(168, 85, 247, 0.15);
+  }
 
-html, body {
-  width: 100%; height: 100%;
-  font-family: 'DM Sans', -apple-system, sans-serif;
-  overflow-x: hidden;
-}
+  html, body {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
 
-body {
-  min-height: 100vh;
-  min-height: 100dvh;
-  background: linear-gradient(135deg, #fbc8ea 0%, #e8b4f8 30%, #c9b8fc 60%, #a5c8ff 100%);
-  position: relative;
-}
+  body {
+    background: linear-gradient(145deg, #f9a8d4 0%, #e879f9 25%, #a855f7 55%, #7c3aed 80%, #c084fc 100%);
+    min-height: 100dvh;
+    position: relative;
+    overflow: hidden;
+  }
 
-/* floating orbs */
-.orb {
-  position: fixed;
-  border-radius: 50%;
-  filter: blur(40px);
-  pointer-events: none;
-  z-index: 0;
-}
-.orb1 { width: 280px; height: 280px; background: radial-gradient(circle, rgba(255,180,230,0.75), rgba(200,150,255,0.4)); top: -60px; left: -60px; }
-.orb2 { width: 240px; height: 240px; background: radial-gradient(circle, rgba(160,190,255,0.7), rgba(200,140,255,0.4)); bottom: 60px; right: -60px; }
-.orb3 { width: 180px; height: 180px; background: radial-gradient(circle, rgba(255,200,240,0.6), rgba(180,160,255,0.3)); top: 42%; left: 50%; transform: translateX(-50%); }
+  /* Floating orbs */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(1px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .orb-1 {
+    width: 220px; height: 220px;
+    background: radial-gradient(circle at 40% 40%, rgba(255,255,255,0.5), rgba(244,114,182,0.3));
+    top: -60px; left: -60px;
+  }
+  .orb-2 {
+    width: 180px; height: 180px;
+    background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.35), rgba(168,85,247,0.25));
+    bottom: 80px; right: -50px;
+  }
+  .orb-3 {
+    width: 120px; height: 120px;
+    background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.4), rgba(192,132,252,0.2));
+    top: 45%; left: -30px;
+  }
+  .orb-4 {
+    width: 90px; height: 90px;
+    background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.45), rgba(244,114,182,0.2));
+    top: 15%; right: 10px;
+  }
 
-.app {
-  position: relative;
-  z-index: 1;
-  min-height: 100vh;
-  min-height: 100dvh;
-  padding: 52px 16px 40px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
+  /* App shell */
+  .app {
+    position: relative;
+    z-index: 1;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    padding: env(safe-area-inset-top, 16px) 20px env(safe-area-inset-bottom, 16px);
+    max-width: 430px;
+    margin: 0 auto;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;
+  }
+  .app::-webkit-scrollbar { display: none; }
 
-.header { padding: 0 4px 6px; }
-.header-title { font-size: 1.7rem; font-weight: 700; color: #4a2d6e; letter-spacing: -0.3px; }
-.header-sub   { font-size: 0.78rem; color: rgba(100,60,150,0.55); margin-top: 2px; }
+  /* Header */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 20px 0 18px;
+  }
+  .header-left {}
+  .greeting {
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 0.02em;
+  }
+  .header-time {
+    font-size: 42px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .header-right {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--card-bg);
+    box-shadow: var(--inner-glow), var(--shadow);
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 4px;
+  }
+  .header-right svg { width: 22px; height: 22px; stroke: var(--text-dark); fill: none; }
 
-/* GLASS CARD */
-.card {
-  background: rgba(255,255,255,0.45);
-  border: 1px solid rgba(255,255,255,0.7);
-  border-radius: 26px;
-  backdrop-filter: blur(28px);
-  -webkit-backdrop-filter: blur(28px);
-  padding: 20px;
-  box-shadow: 0 4px 24px rgba(160,100,220,0.1), inset 0 1px 0 rgba(255,255,255,0.8);
-}
+  /* Section title row */
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .section-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+  }
+  .view-all {
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.7);
+    cursor: pointer;
+  }
 
-.card-header {
-  display: flex; align-items: center; justify-content: space-between;
-  margin-bottom: 16px;
-}
-.card-title {
-  font-size: 0.68rem; font-weight: 700; letter-spacing: 1.2px;
-  text-transform: uppercase; color: rgba(100,60,160,0.5);
-}
-.card-icon {
-  width: 30px; height: 30px; border-radius: 9px;
-  background: rgba(180,140,255,0.2); border: 1px solid rgba(180,140,255,0.3);
-  display: flex; align-items: center; justify-content: center; font-size: 0.9rem;
-}
+  /* 2x2 grid */
+  .grid-2x2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
 
-/* ── TIMER ── */
-.timer-display { text-align: center; margin: 4px 0 18px; }
-.timer-num {
-  font-size: 4.2rem; font-weight: 700; letter-spacing: -2px;
-  color: #5b2d8e; line-height: 1; font-variant-numeric: tabular-nums;
-  transition: transform 0.12s cubic-bezier(0.34,1.56,0.64,1);
-}
-.timer-num.bump { transform: scale(1.06); }
-.timer-label { font-size: 0.72rem; color: rgba(100,60,160,0.5); font-weight: 500; margin-top: 4px; letter-spacing: 0.5px; }
+  /* Card base */
+  .card {
+    background: var(--card-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 22px;
+    box-shadow: var(--inner-glow), var(--shadow);
+    padding: 18px 16px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .card:active { transform: scale(0.97); }
 
-.btn-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 9px; }
-.btn-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .card.active {
+    background: rgba(255,255,255,0.72);
+  }
 
-.pill-btn {
-  background: rgba(180,140,255,0.18); border: 1px solid rgba(180,140,255,0.3);
-  border-radius: 14px; color: #5b2d8e; font-family: 'DM Sans', sans-serif;
-  font-size: 0.88rem; font-weight: 700; padding: 13px 0; cursor: pointer;
-  transition: background 0.15s, transform 0.12s, box-shadow 0.15s;
-  display: flex; align-items: center; justify-content: center; gap: 5px;
-}
-.pill-btn:active { transform: scale(0.94); background: rgba(180,140,255,0.32); }
-.pill-btn:disabled { opacity: 0.35; cursor: default; }
-.pill-btn.go    { background: rgba(100,210,150,0.25); border-color: rgba(100,210,150,0.45); color: #1a6640; }
-.pill-btn.stop  { background: rgba(255,100,100,0.2);  border-color: rgba(255,100,100,0.4);  color: #8b1a1a; }
-.pill-btn.reset { background: rgba(180,140,255,0.12); border-color: rgba(180,140,255,0.22); color: rgba(90,45,140,0.55); font-size: 0.78rem; }
+  /* Card icon */
+  .card-icon {
+    width: 42px; height: 42px;
+    border-radius: 13px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 24px;
+  }
+  .card-icon.dark { background: #3b1f5e; }
+  .card-icon.light { background: rgba(255,255,255,0.6); box-shadow: var(--inner-glow); }
+  .card-icon svg { width: 22px; height: 22px; }
 
-/* ── APPEARANCE ── */
-.theme-display {
-  background: rgba(255,255,255,0.5); border: 1px solid rgba(255,255,255,0.7);
-  border-radius: 18px; padding: 14px 16px;
-  display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;
-}
-.theme-name  { font-size: 1rem; font-weight: 700; color: #4a2d6e; }
-.theme-hint  { font-size: 0.72rem; color: rgba(100,60,150,0.45); margin-top: 2px; }
-.theme-emoji { font-size: 2rem; }
-.toggle-row  { display: flex; align-items: center; justify-content: space-between; padding: 0 2px; }
-.toggle-row-label { font-size: 0.8rem; font-weight: 600; color: rgba(90,45,140,0.6); }
+  .card-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-dark);
+    line-height: 1.2;
+  }
+  .card-sub {
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--text-light);
+    margin-top: 2px;
+  }
 
-.pill {
-  width: 50px; height: 28px; border-radius: 999px;
-  background: rgba(180,140,255,0.3); border: 1px solid rgba(180,140,255,0.4);
-  position: relative; cursor: pointer; transition: background 0.25s, border-color 0.25s;
-}
-.pill.on { background: rgba(130,80,220,0.6); border-color: rgba(130,80,220,0.7); }
-.pill-thumb {
-  position: absolute; top: 3px; left: 3px; width: 20px; height: 20px;
-  border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(100,50,180,0.25);
-  transition: transform 0.25s cubic-bezier(0.4,0,0.2,1);
-}
-.pill.on .pill-thumb { transform: translateX(22px); }
+  /* ── TIMER WIDGET (full width) ── */
+  .timer-widget {
+    background: var(--card-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 28px;
+    box-shadow: var(--inner-glow), var(--shadow);
+    padding: 28px 24px 24px;
+    margin-bottom: 16px;
+  }
+  .timer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  .timer-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-dark);
+  }
+  .timer-icon-btn {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.6);
+    box-shadow: var(--inner-glow);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+  }
+  .timer-icon-btn svg { width: 16px; height: 16px; stroke: var(--text-mid); fill: none; }
 
-/* ── DRAG & DROP ── */
-.drag-list { display: flex; flex-direction: column; gap: 8px; }
-.drag-item {
-  display: flex; align-items: center; gap: 10px;
-  background: rgba(255,255,255,0.5); border: 1px solid rgba(255,255,255,0.7);
-  border-radius: 15px; padding: 12px 14px;
-  cursor: grab; touch-action: none;
-  transition: background 0.15s, transform 0.2s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s;
-  box-shadow: 0 2px 8px rgba(160,100,220,0.08);
-}
-.drag-item:active { cursor: grabbing; }
-.drag-item.dragging { opacity: 0.3; transform: scale(0.95); box-shadow: none; }
-.drag-item.over {
-  background: rgba(200,170,255,0.35); border-color: rgba(160,120,240,0.5);
-  transform: scale(1.03); box-shadow: 0 6px 20px rgba(140,90,220,0.2);
-}
-.drag-grip  { font-size: 1rem; color: rgba(140,100,200,0.35); line-height: 1; }
-.drag-emoji { font-size: 1.1rem; }
-.drag-name  { flex: 1; font-size: 0.88rem; font-weight: 600; color: #4a2d6e; }
-.drag-pos   {
-  width: 22px; height: 22px; border-radius: 7px; background: rgba(160,120,240,0.15);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 0.7rem; font-weight: 700; color: rgba(100,60,160,0.5);
-}
+  /* Dial */
+  .dial-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  .dial-container {
+    position: relative;
+    width: 200px;
+    height: 200px;
+  }
+  #dial-svg {
+    width: 200px; height: 200px;
+    transform: rotate(-90deg);
+  }
+  .dial-track { fill: none; stroke: rgba(255,255,255,0.35); stroke-width: 10; }
+  .dial-progress { fill: none; stroke: url(#dialGrad); stroke-width: 10; stroke-linecap: round; transition: stroke-dashoffset 0.3s ease; }
+  .dial-dot {
+    position: absolute;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 8px rgba(168,85,247,0.6);
+    top: 50%; left: 50%;
+    transform-origin: 0 0;
+    pointer-events: none;
+  }
+  .dial-center {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+  .dial-time {
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--text-dark);
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .dial-label {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--text-light);
+    margin-top: 4px;
+  }
 
-/* ── TOGGLE BUTTONS ── */
-.tog-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-.tog {
-  background: rgba(255,255,255,0.5); border: 1px solid rgba(255,255,255,0.7);
-  border-radius: 16px; padding: 14px 8px 12px; cursor: pointer;
-  display: flex; flex-direction: column; align-items: center; gap: 5px;
-  transition: background 0.15s, transform 0.15s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.15s;
-  box-shadow: 0 2px 8px rgba(160,100,220,0.06);
-}
-.tog:active { transform: scale(0.93); }
-.tog.active { transform: scale(1.03); box-shadow: 0 6px 20px rgba(140,90,220,0.18); }
-.tog-emoji  { font-size: 1.4rem; }
-.tog-label  { font-size: 0.7rem; font-weight: 700; color: #5b2d8e; letter-spacing: 0.3px; }
-.tog[data-color="pink"].active   { background: rgba(255,150,200,0.35); border-color: rgba(255,150,200,0.5); }
-.tog[data-color="purple"].active { background: rgba(160,100,255,0.25); border-color: rgba(160,100,255,0.45); }
-.tog[data-color="blue"].active   { background: rgba(100,160,255,0.25); border-color: rgba(100,160,255,0.45); }
-.tog[data-color="mint"].active   { background: rgba(100,220,180,0.25); border-color: rgba(100,220,180,0.45); }
-.tog-status { text-align: center; font-size: 0.72rem; font-weight: 500; color: rgba(100,60,160,0.45); margin-top: 10px; min-height: 16px; }
+  /* Timer tick marks */
+  .dial-ticks {
+    position: absolute;
+    top: 0; left: 0;
+    width: 200px; height: 200px;
+  }
+
+  /* Timer controls */
+  .timer-controls {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+  }
+  .timer-btn {
+    flex: 1;
+    height: 48px;
+    border-radius: 16px;
+    border: none;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    transition: transform 0.1s ease;
+    background: rgba(255,255,255,0.5);
+    box-shadow: var(--inner-glow);
+    color: var(--text-dark);
+  }
+  .timer-btn.primary {
+    background: linear-gradient(135deg, #a855f7, #7c3aed);
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(124,58,237,0.4);
+  }
+  .timer-btn:active { transform: scale(0.96); }
+
+  /* Timer presets */
+  .timer-presets {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: -6px;
+  }
+  .preset-chip {
+    padding: 6px 14px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.4);
+    box-shadow: var(--inner-glow);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-mid);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .preset-chip.active-preset {
+    background: rgba(168,85,247,0.25);
+    color: var(--violet);
+  }
+  .preset-chip:active { transform: scale(0.95); }
+
+  /* Stats row below timer */
+  .timer-stats {
+    display: flex;
+    gap: 12px;
+    margin-top: 4px;
+  }
+  .stat-card {
+    flex: 1;
+    background: rgba(255,255,255,0.35);
+    backdrop-filter: blur(12px);
+    border-radius: 16px;
+    box-shadow: var(--inner-glow);
+    padding: 12px 14px;
+    text-align: center;
+  }
+  .stat-label { font-size: 11px; color: var(--text-light); font-weight: 400; }
+  .stat-val { font-size: 20px; font-weight: 700; color: var(--text-dark); margin-top: 2px; }
+
+  /* ── DRAG & DROP WIDGET ── */
+  .list-widget {
+    background: var(--card-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 28px;
+    box-shadow: var(--inner-glow), var(--shadow);
+    padding: 20px 20px;
+    margin-bottom: 16px;
+  }
+  .list-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 14px;
+  }
+  .drag-list { display: flex; flex-direction: column; gap: 10px; }
+  .drag-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255,255,255,0.55);
+    border-radius: 16px;
+    box-shadow: var(--inner-glow);
+    padding: 12px 16px;
+    cursor: grab;
+    transition: box-shadow 0.15s, transform 0.15s;
+    touch-action: none;
+  }
+  .drag-item.dragging {
+    opacity: 0;
+  }
+  .drag-item.drag-over {
+    box-shadow: var(--inner-glow), 0 0 0 2px rgba(168,85,247,0.4);
+  }
+  .drag-handle {
+    display: flex; flex-direction: column; gap: 3.5px;
+    flex-shrink: 0;
+  }
+  .drag-handle span {
+    display: block;
+    width: 18px; height: 2px;
+    border-radius: 2px;
+    background: var(--text-light);
+  }
+  .drag-dot {
+    width: 36px; height: 36px;
+    border-radius: 12px;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .drag-dot svg { width: 18px; height: 18px; }
+  .drag-text { flex: 1; }
+  .drag-text strong { display: block; font-size: 13px; font-weight: 600; color: var(--text-dark); }
+  .drag-text span { font-size: 11px; color: var(--text-light); }
+
+  /* Floating clone */
+  .drag-clone {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    border-radius: 16px;
+    box-shadow: 0 16px 48px rgba(124,58,237,0.25), var(--inner-glow);
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(20px);
+    opacity: 0.95;
+    transition: none;
+  }
+
+  /* ── BOTTOM NAV ── */
+  .bottom-nav {
+    margin-top: auto;
+    padding-top: 10px;
+  }
+  .nav-bar {
+    background: rgba(255,255,255,0.45);
+    backdrop-filter: blur(20px);
+    border-radius: 28px;
+    box-shadow: var(--inner-glow), var(--shadow);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 14px 24px;
+    position: relative;
+  }
+  .nav-item {
+    display: flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .nav-item svg { width: 22px; height: 22px; stroke: var(--text-light); fill: none; stroke-width: 1.8; }
+  .nav-item.active svg { stroke: var(--violet); }
+  .nav-mic {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #a855f7, #7c3aed);
+    box-shadow: 0 6px 24px rgba(124,58,237,0.45);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    margin-top: -10px;
+  }
+  .nav-mic svg { width: 22px; height: 22px; stroke: #fff; fill: none; stroke-width: 2; }
+
+  /* Theme toggle toggle switch */
+  .theme-toggle-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .theme-label { font-size: 13px; font-weight: 500; color: var(--text-mid); }
+  .toggle-pill {
+    width: 52px; height: 28px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.4);
+    box-shadow: var(--inner-glow);
+    position: relative;
+    cursor: pointer;
+    transition: background 0.25s;
+    flex-shrink: 0;
+  }
+  .toggle-pill.on { background: rgba(168,85,247,0.35); }
+  .toggle-knob {
+    position: absolute;
+    top: 4px; left: 4px;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(100,50,180,0.25);
+    transition: left 0.25s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  .toggle-pill.on .toggle-knob { left: 28px; }
+
+  /* 2x2 widget container */
+  .widget-section { margin-bottom: 16px; }
+
+  /* Dark mode */
+  body.dark {
+    background: linear-gradient(145deg, #1a0533 0%, #2d1054 35%, #1e0a40 65%, #130828 100%);
+  }
+  body.dark .card,
+  body.dark .timer-widget,
+  body.dark .list-widget,
+  body.dark .nav-bar {
+    background: rgba(80,20,140,0.35);
+    --card-border: rgba(180,120,255,0.3);
+    --inner-glow: inset 0 0 0 1.5px rgba(180,120,255,0.35), inset 0 2px 8px rgba(180,120,255,0.1);
+  }
+  body.dark .card-label,
+  body.dark .timer-title,
+  body.dark .list-title,
+  body.dark .dial-time,
+  body.dark .stat-val,
+  body.dark .drag-text strong { color: #e9d5ff; }
+  body.dark .card-sub,
+  body.dark .dial-label,
+  body.dark .stat-label,
+  body.dark .drag-text span,
+  body.dark .theme-label { color: rgba(200,160,255,0.6); }
+  body.dark .greeting { color: rgba(200,160,255,0.6); }
+  body.dark .drag-item,
+  body.dark .stat-card,
+  body.dark .timer-btn,
+  body.dark .preset-chip { background: rgba(120,50,200,0.25); }
+  body.dark .drag-handle span { background: rgba(200,160,255,0.4); }
+  body.dark .orb-1 { background: radial-gradient(circle at 40% 40%, rgba(200,100,255,0.3), rgba(100,30,180,0.2)); }
+  body.dark .orb-2 { background: radial-gradient(circle at 50% 50%, rgba(160,80,240,0.25), rgba(60,20,120,0.15)); }
 </style>
 </head>
 <body>
-<div class="orb orb1"></div>
-<div class="orb orb2"></div>
-<div class="orb orb3"></div>
+
+<!-- Orbs -->
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+<div class="orb orb-4"></div>
 
 <div class="app">
 
+  <!-- Header -->
   <div class="header">
-    <div class="header-title">Widget Lab</div>
-    <div class="header-sub">4 interactive widgets</div>
-  </div>
-
-  <!-- 1. TIMER -->
-  <div class="card">
-    <div class="card-header">
-      <div class="card-title">Timer</div>
-      <div class="card-icon">⏱</div>
+    <div class="header-left">
+      <div class="greeting" id="greeting-text">Good Morning!</div>
+      <div class="header-time" id="live-clock">00:00</div>
     </div>
-    <div class="timer-display">
-      <div class="timer-num" id="timerNum">00:00</div>
-      <div class="timer-label" id="timerLabel">Stopped</div>
-    </div>
-    <div class="btn-row">
-      <button class="pill-btn go"    id="startBtn" onclick="timerStart()">▶ Start</button>
-      <button class="pill-btn stop"  id="stopBtn"  onclick="timerStop()" disabled>■ Stop</button>
-      <button class="pill-btn reset"               onclick="timerReset()">↺ Reset</button>
+    <div class="header-right">
+      <svg viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
     </div>
   </div>
 
-  <!-- 2. APPEARANCE -->
-  <div class="card">
-    <div class="card-header">
-      <div class="card-title">Appearance</div>
-      <div class="card-icon">🌓</div>
-    </div>
-    <div class="theme-display">
-      <div>
-        <div class="theme-name" id="themeName">Light Mode</div>
-        <div class="theme-hint">tap toggle to switch</div>
+  <!-- 2x2 Widget Grid -->
+  <div class="section-header">
+    <div class="section-title">Widgets</div>
+    <div class="view-all">View All ▾</div>
+  </div>
+
+  <div class="grid-2x2 widget-section">
+    <!-- Dark Mode Toggle -->
+    <div class="card" id="theme-card">
+      <div class="card-icon light" id="theme-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" id="theme-svg">
+          <circle cx="12" cy="12" r="5" stroke="#a855f7"/>
+          <path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="#a855f7"/>
+        </svg>
       </div>
-      <div class="theme-emoji" id="themeEmoji">☀️</div>
+      <div class="card-label" id="theme-label">Light Mode</div>
+      <div class="card-sub" id="theme-sub">Tap to toggle</div>
     </div>
-    <div class="toggle-row">
-      <span class="toggle-row-label">Dark Mode</span>
-      <div class="pill" id="pill" onclick="toggleDark()"><div class="pill-thumb"></div></div>
+
+    <!-- Toggle Buttons -->
+    <div class="card">
+      <div class="card-icon light">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2" stroke="#a855f7"/><rect x="14" y="3" width="7" height="7" rx="2" stroke="#e879f9"/><rect x="3" y="14" width="7" height="7" rx="2" stroke="#f472b6"/><rect x="14" y="14" width="7" height="7" rx="2" stroke="#a855f7"/></svg>
+      </div>
+      <div class="card-label">Toggles</div>
+      <div class="card-sub" id="toggle-sub">0 / 4 on</div>
+    </div>
+
+    <!-- Toggle pill sub-card spanning full row -->
+  </div>
+
+  <!-- Toggles 2x2 -->
+  <div class="grid-2x2" id="toggles-grid" style="margin-top:-8px; margin-bottom:16px;">
+    <div class="card toggle-card" data-idx="0">
+      <div class="card-icon light toggle-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="#a855f7"/></svg>
+      </div>
+      <div class="card-label">Power</div>
+      <div class="toggle-pill" style="margin-top:10px"><div class="toggle-knob"></div></div>
+    </div>
+    <div class="card toggle-card" data-idx="1">
+      <div class="card-icon light toggle-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 22a7 7 0 007-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 007 7z" stroke="#e879f9"/></svg>
+      </div>
+      <div class="card-label">Flame</div>
+      <div class="toggle-pill" style="margin-top:10px"><div class="toggle-knob"></div></div>
+    </div>
+    <div class="card toggle-card" data-idx="2">
+      <div class="card-icon light toggle-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2z" stroke="#f472b6"/><path d="M12 6v6l4 2" stroke="#f472b6"/></svg>
+      </div>
+      <div class="card-label">Timer</div>
+      <div class="toggle-pill" style="margin-top:10px"><div class="toggle-knob"></div></div>
+    </div>
+    <div class="card toggle-card" data-idx="3">
+      <div class="card-icon light toggle-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="#a855f7"/><polyline points="9,22 9,12 15,12 15,22" stroke="#a855f7"/></svg>
+      </div>
+      <div class="card-label">Home</div>
+      <div class="toggle-pill" style="margin-top:10px"><div class="toggle-knob"></div></div>
     </div>
   </div>
 
-  <!-- 3. DRAG & DROP -->
-  <div class="card">
-    <div class="card-header">
-      <div class="card-title">Drag & Drop</div>
-      <div class="card-icon">↕️</div>
+  <!-- Timer Widget -->
+  <div class="timer-widget">
+    <div class="timer-header">
+      <div class="timer-title">Timer</div>
+      <div class="timer-icon-btn">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14"/><path d="M4.93 4.93a10 10 0 000 14.14"/></svg>
+      </div>
     </div>
-    <div class="drag-list" id="dragList">
-      <div class="drag-item" draggable="true"><span class="drag-grip">⠿</span><span class="drag-emoji">🍌</span><span class="drag-name">Banana</span><div class="drag-pos">1</div></div>
-      <div class="drag-item" draggable="true"><span class="drag-grip">⠿</span><span class="drag-emoji">🍒</span><span class="drag-name">Cherry</span><div class="drag-pos">2</div></div>
-      <div class="drag-item" draggable="true"><span class="drag-grip">⠿</span><span class="drag-emoji">🍉</span><span class="drag-name">Melon</span><div class="drag-pos">3</div></div>
-      <div class="drag-item" draggable="true"><span class="drag-grip">⠿</span><span class="drag-emoji">🍑</span><span class="drag-name">Peach</span><div class="drag-pos">4</div></div>
+
+    <div class="dial-wrap">
+      <!-- Dial -->
+      <div class="dial-container" id="dial-container">
+        <svg id="dial-svg" viewBox="0 0 200 200">
+          <defs>
+            <linearGradient id="dialGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" style="stop-color:#f472b6"/>
+              <stop offset="100%" style="stop-color:#7c3aed"/>
+            </linearGradient>
+          </defs>
+          <!-- Tick marks -->
+          <g id="tick-marks"></g>
+          <circle class="dial-track" cx="100" cy="100" r="80"/>
+          <circle class="dial-progress" id="dial-arc" cx="100" cy="100" r="80"
+            stroke-dasharray="502.65"
+            stroke-dashoffset="502.65"/>
+        </svg>
+        <div class="dial-dot" id="dial-dot"></div>
+        <div class="dial-center">
+          <div class="dial-time" id="timer-display">05:00</div>
+          <div class="dial-label" id="timer-status">Ready</div>
+        </div>
+      </div>
+
+      <!-- Presets -->
+      <div class="timer-presets" id="presets">
+        <div class="preset-chip active-preset" data-secs="300">5 min</div>
+        <div class="preset-chip" data-secs="600">10 min</div>
+        <div class="preset-chip" data-secs="900">15 min</div>
+        <div class="preset-chip" data-secs="1800">30 min</div>
+      </div>
+
+      <!-- Controls -->
+      <div class="timer-controls">
+        <button class="timer-btn" id="reset-btn">Reset</button>
+        <button class="timer-btn primary" id="start-btn">Start</button>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="timer-stats" style="margin-top:16px">
+      <div class="stat-card">
+        <div class="stat-label">Elapsed</div>
+        <div class="stat-val" id="elapsed-display">0s</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Sessions</div>
+        <div class="stat-val" id="sessions-display">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total</div>
+        <div class="stat-val" id="total-display">0m</div>
+      </div>
     </div>
   </div>
 
-  <!-- 4. TOGGLE BUTTONS -->
-  <div class="card">
-    <div class="card-header">
-      <div class="card-title">Toggle Buttons</div>
-      <div class="card-icon">✦</div>
+  <!-- Drag & Drop List -->
+  <div class="list-widget">
+    <div class="list-title">Priority List</div>
+    <div class="drag-list" id="drag-list">
+      <div class="drag-item" draggable="false" data-id="0">
+        <div class="drag-handle"><span></span><span></span><span></span></div>
+        <div class="drag-dot" style="background:rgba(168,85,247,0.15)">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="#a855f7"/></svg>
+        </div>
+        <div class="drag-text"><strong>Morning Workout</strong><span>6:00 AM · Daily</span></div>
+      </div>
+      <div class="drag-item" draggable="false" data-id="1">
+        <div class="drag-handle"><span></span><span></span><span></span></div>
+        <div class="drag-dot" style="background:rgba(244,114,182,0.15)">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 22a7 7 0 007-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 007 7z" stroke="#f472b6"/></svg>
+        </div>
+        <div class="drag-text"><strong>Focus Session</strong><span>9:00 AM · Work</span></div>
+      </div>
+      <div class="drag-item" draggable="false" data-id="2">
+        <div class="drag-handle"><span></span><span></span><span></span></div>
+        <div class="drag-dot" style="background:rgba(232,121,249,0.15)">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="#e879f9"/><polyline points="9,22 9,12 15,12 15,22" stroke="#e879f9"/></svg>
+        </div>
+        <div class="drag-text"><strong>Team Standup</strong><span>11:00 AM · Meeting</span></div>
+      </div>
+      <div class="drag-item" draggable="false" data-id="3">
+        <div class="drag-handle"><span></span><span></span><span></span></div>
+        <div class="drag-dot" style="background:rgba(124,58,237,0.15)">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10" stroke="#7c3aed"/><path d="M12 8v4l3 3" stroke="#7c3aed"/></svg>
+        </div>
+        <div class="drag-text"><strong>Deep Review</strong><span>2:00 PM · Focus</span></div>
+      </div>
     </div>
-    <div class="tog-grid">
-      <button class="tog active" data-color="pink"   onclick="toggleBtn(this)"><span class="tog-emoji">🌸</span><span class="tog-label">Bloom</span></button>
-      <button class="tog"        data-color="purple" onclick="toggleBtn(this)"><span class="tog-emoji">✨</span><span class="tog-label">Glow</span></button>
-      <button class="tog"        data-color="blue"   onclick="toggleBtn(this)"><span class="tog-emoji">💫</span><span class="tog-label">Drift</span></button>
-      <button class="tog"        data-color="mint"   onclick="toggleBtn(this)"><span class="tog-emoji">🌿</span><span class="tog-label">Calm</span></button>
-    </div>
-    <div class="tog-status" id="togStatus">Bloom is active</div>
   </div>
 
-</div>
+  <!-- Bottom Nav -->
+  <div class="bottom-nav">
+    <div class="nav-bar">
+      <div class="nav-item active">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+      </div>
+      <div class="nav-item">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      </div>
+      <div class="nav-mic">
+        <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+      </div>
+      <div class="nav-item">
+        <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+      </div>
+      <div class="nav-item">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end .app -->
 
 <script>
-// ── TIMER ──
-let timerInterval = null, timerSeconds = 0, running = false;
-const pad = n => String(n).padStart(2,'0');
-function formatTime(s) {
-  const h = Math.floor(s/3600), m = Math.floor((s%3600)/60), sec = s%60;
-  return h > 0 ? `${pad(h)}:${pad(m)}:${pad(sec)}` : `${pad(m)}:${pad(sec)}`;
+// ── LIVE CLOCK ──
+function updateClock() {
+  const now = new Date();
+  const h = String(now.getHours()).padStart(2,'0');
+  const m = String(now.getMinutes()).padStart(2,'0');
+  document.getElementById('live-clock').textContent = h + ':' + m;
+  const hour = now.getHours();
+  let g = hour < 12 ? 'Good Morning!' : hour < 17 ? 'Good Afternoon!' : 'Good Evening!';
+  document.getElementById('greeting-text').textContent = g;
 }
-function timerStart() {
-  if (running) return;
-  running = true;
-  document.getElementById('timerLabel').textContent = 'Running…';
-  document.getElementById('startBtn').disabled = true;
-  document.getElementById('stopBtn').disabled = false;
+updateClock();
+setInterval(updateClock, 10000);
+
+// ── THEME TOGGLE ──
+let isDark = false;
+document.getElementById('theme-card').addEventListener('click', () => {
+  isDark = !isDark;
+  document.body.classList.toggle('dark', isDark);
+  document.getElementById('theme-label').textContent = isDark ? 'Dark Mode' : 'Light Mode';
+  document.getElementById('theme-sub').textContent = isDark ? 'Active' : 'Tap to toggle';
+  const svg = document.getElementById('theme-svg');
+  if (isDark) {
+    svg.innerHTML = `<path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="#a855f7"/>`;
+  } else {
+    svg.innerHTML = `<circle cx="12" cy="12" r="5" stroke="#a855f7"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="#a855f7"/>`;
+  }
+});
+
+// ── TOGGLE CARDS ──
+let toggleStates = [false,false,false,false];
+function updateToggleSub() {
+  const on = toggleStates.filter(Boolean).length;
+  document.getElementById('toggle-sub').textContent = on + ' / 4 on';
+}
+document.querySelectorAll('.toggle-card').forEach((card, i) => {
+  card.addEventListener('click', () => {
+    toggleStates[i] = !toggleStates[i];
+    const pill = card.querySelector('.toggle-pill');
+    pill.classList.toggle('on', toggleStates[i]);
+    card.classList.toggle('active', toggleStates[i]);
+    updateToggleSub();
+  });
+});
+
+// ── TIMER ──
+const CIRCUMFERENCE = 2 * Math.PI * 80; // ~502.65
+let timerDuration = 300;
+let timerRemaining = 300;
+let timerInterval = null;
+let timerRunning = false;
+let sessionCount = 0;
+let totalSeconds = 0;
+
+// Draw tick marks
+(function drawTicks() {
+  const g = document.getElementById('tick-marks');
+  const cx = 100, cy = 100, r1 = 94, r2 = 88;
+  for (let i = 0; i < 60; i++) {
+    const angle = (i / 60) * 2 * Math.PI - Math.PI / 2;
+    const long = i % 5 === 0;
+    const r_inner = long ? r2 - 4 : r2;
+    const x1 = cx + r1 * Math.cos(angle);
+    const y1 = cy + r1 * Math.sin(angle);
+    const x2 = cx + r_inner * Math.cos(angle);
+    const y2 = cy + r_inner * Math.sin(angle);
+    const line = document.createElementNS('http://www.w3.org/2000/svg','line');
+    line.setAttribute('x1', x1); line.setAttribute('y1', y1);
+    line.setAttribute('x2', x2); line.setAttribute('y2', y2);
+    line.setAttribute('stroke', long ? 'rgba(168,85,247,0.5)' : 'rgba(168,85,247,0.2)');
+    line.setAttribute('stroke-width', long ? '2' : '1');
+    line.setAttribute('stroke-linecap','round');
+    g.appendChild(line);
+  }
+})();
+
+function updateDial(fraction) {
+  const arc = document.getElementById('dial-arc');
+  const offset = CIRCUMFERENCE * (1 - fraction);
+  arc.style.strokeDashoffset = offset;
+  // Move dot
+  const angle = fraction * 2 * Math.PI - Math.PI / 2;
+  const cx = 100, cy = 100, r = 80;
+  const x = cx + r * Math.cos(angle);
+  const y = cy + r * Math.sin(angle);
+  const dot = document.getElementById('dial-dot');
+  // dot is absolute child, center at (cx,cy) = (100,100) in 200px svg
+  // We need to position in the outer div (200x200)
+  dot.style.left = (x - 8) + 'px';
+  dot.style.top = (y - 8) + 'px';
+}
+
+function formatTime(secs) {
+  const m = Math.floor(secs / 60);
+  const s = secs % 60;
+  return String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+}
+
+function updateTimerDisplay() {
+  document.getElementById('timer-display').textContent = formatTime(timerRemaining);
+  const fraction = timerRemaining / timerDuration;
+  updateDial(fraction);
+  const elapsed = timerDuration - timerRemaining;
+  document.getElementById('elapsed-display').textContent = elapsed >= 60 ? Math.floor(elapsed/60)+'m' : elapsed+'s';
+}
+
+function setPreset(secs) {
+  stopTimer();
+  timerDuration = secs;
+  timerRemaining = secs;
+  document.getElementById('timer-status').textContent = 'Ready';
+  document.getElementById('start-btn').textContent = 'Start';
+  updateTimerDisplay();
+  document.querySelectorAll('.preset-chip').forEach(c => {
+    c.classList.toggle('active-preset', parseInt(c.dataset.secs) === secs);
+  });
+}
+
+function startTimer() {
+  if (timerRemaining <= 0) return;
+  timerRunning = true;
+  document.getElementById('start-btn').textContent = 'Pause';
+  document.getElementById('timer-status').textContent = 'Running';
   timerInterval = setInterval(() => {
-    timerSeconds++;
-    document.getElementById('timerNum').textContent = formatTime(timerSeconds);
+    timerRemaining--;
+    updateTimerDisplay();
+    if (timerRemaining <= 0) {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      sessionCount++;
+      totalSeconds += timerDuration;
+      document.getElementById('sessions-display').textContent = sessionCount;
+      document.getElementById('total-display').textContent = Math.round(totalSeconds/60)+'m';
+      document.getElementById('timer-status').textContent = 'Done! 🎉';
+      document.getElementById('start-btn').textContent = 'Start';
+    }
   }, 1000);
 }
-function timerStop() {
-  if (!running) return;
-  running = false;
+
+function pauseTimer() {
   clearInterval(timerInterval);
-  document.getElementById('timerLabel').textContent = 'Paused';
-  document.getElementById('startBtn').disabled = false;
-  document.getElementById('stopBtn').disabled = true;
-}
-function timerReset() {
-  timerStop();
-  timerSeconds = 0;
-  document.getElementById('timerLabel').textContent = 'Stopped';
-  document.getElementById('startBtn').disabled = false;
-  document.getElementById('stopBtn').disabled = true;
-  const el = document.getElementById('timerNum');
-  el.textContent = '00:00';
-  el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump');
-  setTimeout(() => el.classList.remove('bump'), 150);
+  timerRunning = false;
+  document.getElementById('start-btn').textContent = 'Resume';
+  document.getElementById('timer-status').textContent = 'Paused';
 }
 
-// ── DARK MODE ──
-let dark = false;
-function toggleDark() {
-  dark = !dark;
-  document.getElementById('themeName').textContent  = dark ? 'Dark Mode'  : 'Light Mode';
-  document.getElementById('themeEmoji').textContent = dark ? '🌙' : '☀️';
-  const pill = document.getElementById('pill');
-  dark ? pill.classList.add('on') : pill.classList.remove('on');
-  document.body.style.background = dark
-    ? 'linear-gradient(135deg, #1e0b35 0%, #150828 40%, #0c1030 70%, #080e20 100%)'
-    : '';
-  document.querySelectorAll('.card').forEach(c => {
-    c.style.background    = dark ? 'rgba(50,25,80,0.45)' : '';
-    c.style.borderColor   = dark ? 'rgba(160,120,255,0.2)' : '';
-  });
-  document.querySelectorAll('.drag-item, .theme-display').forEach(c => {
-    c.style.background  = dark ? 'rgba(70,35,110,0.4)' : '';
-    c.style.borderColor = dark ? 'rgba(160,120,255,0.2)' : '';
-  });
-  document.querySelectorAll('.tog').forEach(t => {
-    if (!t.classList.contains('active')) {
-      t.style.background  = dark ? 'rgba(70,35,110,0.35)' : '';
-      t.style.borderColor = dark ? 'rgba(160,120,255,0.2)' : '';
-    }
-  });
-  const textEls = [
-    ...document.querySelectorAll('.header-title'),
-    ...document.querySelectorAll('.theme-name'),
-    ...document.querySelectorAll('.drag-name'),
-    ...document.querySelectorAll('.timer-num'),
-    ...document.querySelectorAll('.tog-label'),
-  ];
-  textEls.forEach(e => e.style.color = dark ? '#e8d5ff' : '');
+function stopTimer() {
+  clearInterval(timerInterval);
+  timerRunning = false;
 }
+
+document.getElementById('start-btn').addEventListener('click', () => {
+  if (timerRunning) pauseTimer();
+  else startTimer();
+});
+
+document.getElementById('reset-btn').addEventListener('click', () => {
+  stopTimer();
+  timerRemaining = timerDuration;
+  document.getElementById('start-btn').textContent = 'Start';
+  document.getElementById('timer-status').textContent = 'Ready';
+  updateTimerDisplay();
+});
+
+document.querySelectorAll('.preset-chip').forEach(chip => {
+  chip.addEventListener('click', () => setPreset(parseInt(chip.dataset.secs)));
+});
+
+// Init dial
+updateDial(1);
 
 // ── DRAG & DROP ──
-const list = document.getElementById('dragList');
-let dragSrc = null, touchTarget = null, dragClone = null;
-let dragOffsetX = 0, dragOffsetY = 0;
+const list = document.getElementById('drag-list');
+let dragItem = null;
+let clone = null;
+let offsetX = 0, offsetY = 0;
+let placeholder = null;
 
-// Desktop
-list.addEventListener('dragstart', e => {
-  dragSrc = e.target.closest('.drag-item');
-  setTimeout(() => dragSrc && dragSrc.classList.add('dragging'), 0);
-  e.dataTransfer.effectAllowed = 'move';
-});
-list.addEventListener('dragend', () => {
-  list.querySelectorAll('.drag-item').forEach(i => i.classList.remove('dragging','over'));
-  renumber();
-});
-list.addEventListener('dragover', e => {
-  e.preventDefault();
-  const t = e.target.closest('.drag-item');
-  list.querySelectorAll('.drag-item').forEach(i => i.classList.remove('over'));
-  if (t && t !== dragSrc) t.classList.add('over');
-});
-list.addEventListener('drop', e => {
-  e.preventDefault();
-  const t = e.target.closest('.drag-item');
-  if (t && dragSrc && t !== dragSrc) {
-    const all = [...list.querySelectorAll('.drag-item')];
-    all.indexOf(dragSrc) < all.indexOf(t)
-      ? list.insertBefore(dragSrc, t.nextSibling)
-      : list.insertBefore(dragSrc, t);
-  }
+function getItemHeight(el) { return el.getBoundingClientRect().height; }
+
+function createPlaceholder(h) {
+  const p = document.createElement('div');
+  p.style.cssText = `height:${h}px;border-radius:16px;background:rgba(168,85,247,0.1);border:2px dashed rgba(168,85,247,0.3);transition:height 0.2s;`;
+  p.id = 'drag-placeholder';
+  return p;
+}
+
+list.querySelectorAll('.drag-item').forEach(item => {
+  item.addEventListener('touchstart', onTouchStart, { passive: true });
+  item.addEventListener('mousedown', onMouseDown);
 });
 
-// Touch — with floating clone
-list.addEventListener('touchstart', e => {
-  const item = e.target.closest('.drag-item');
-  if (!item) return;
-  dragSrc = item;
+function startDrag(item, clientX, clientY) {
+  dragItem = item;
   const rect = item.getBoundingClientRect();
-  const touch = e.touches[0];
-  dragOffsetX = touch.clientX - rect.left;
-  dragOffsetY = touch.clientY - rect.top;
-  dragClone = item.cloneNode(true);
-  Object.assign(dragClone.style, {
-    position: 'fixed', width: rect.width+'px',
-    left: rect.left+'px', top: rect.top+'px',
-    zIndex: '1000', pointerEvents: 'none', opacity: '0.92',
-    transform: 'scale(1.05) rotate(1.5deg)',
-    boxShadow: '0 14px 40px rgba(140,90,220,0.35)',
-    borderRadius: '15px',
-    background: 'rgba(220,190,255,0.75)',
-    border: '1px solid rgba(180,140,255,0.6)',
-    backdropFilter: 'blur(20px)', webkitBackdropFilter: 'blur(20px)',
-    transition: 'none',
-  });
-  document.body.appendChild(dragClone);
+  offsetX = clientX - rect.left;
+  offsetY = clientY - rect.top;
+
+  clone = item.cloneNode(true);
+  clone.className = 'drag-item drag-clone';
+  clone.style.width = rect.width + 'px';
+  clone.style.left = rect.left + 'px';
+  clone.style.top = rect.top + 'px';
+  document.body.appendChild(clone);
+
+  placeholder = createPlaceholder(rect.height);
+  item.parentNode.insertBefore(placeholder, item);
   item.classList.add('dragging');
-}, { passive: true });
-
-list.addEventListener('touchmove', e => {
-  if (!dragSrc) return;
-  e.preventDefault();
-  const touch = e.touches[0];
-  if (dragClone) {
-    dragClone.style.left = (touch.clientX - dragOffsetX) + 'px';
-    dragClone.style.top  = (touch.clientY - dragOffsetY) + 'px';
-  }
-  const el = document.elementFromPoint(touch.clientX, touch.clientY);
-  const t = el && el.closest('.drag-item');
-  list.querySelectorAll('.drag-item').forEach(i => i.classList.remove('over'));
-  if (t && t !== dragSrc) { t.classList.add('over'); touchTarget = t; }
-  else touchTarget = null;
-}, { passive: false });
-
-list.addEventListener('touchend', () => {
-  if (dragClone) { dragClone.remove(); dragClone = null; }
-  if (dragSrc && touchTarget && touchTarget !== dragSrc) {
-    const all = [...list.querySelectorAll('.drag-item')];
-    all.indexOf(dragSrc) < all.indexOf(touchTarget)
-      ? list.insertBefore(dragSrc, touchTarget.nextSibling)
-      : list.insertBefore(dragSrc, touchTarget);
-  }
-  list.querySelectorAll('.drag-item').forEach(i => i.classList.remove('dragging','over'));
-  dragSrc = null; touchTarget = null;
-  renumber();
-});
-
-function renumber() {
-  list.querySelectorAll('.drag-item').forEach((item, i) => {
-    item.querySelector('.drag-pos').textContent = i + 1;
-  });
 }
 
-// ── TOGGLE BUTTONS ──
-function toggleBtn(btn) {
-  btn.classList.toggle('active');
-  updateTogStatus();
+function moveDrag(clientX, clientY) {
+  if (!clone) return;
+  clone.style.left = (clientX - offsetX) + 'px';
+  clone.style.top = (clientY - offsetY) + 'px';
+
+  // Find which item we're hovering
+  const items = [...list.querySelectorAll('.drag-item:not(.dragging)')];
+  let target = null;
+  for (const el of items) {
+    const r = el.getBoundingClientRect();
+    if (clientY > r.top && clientY < r.bottom) { target = el; break; }
+  }
+  if (target && placeholder) {
+    const r = target.getBoundingClientRect();
+    if (clientY < r.top + r.height / 2) list.insertBefore(placeholder, target);
+    else list.insertBefore(placeholder, target.nextSibling);
+  }
 }
-function updateTogStatus() {
-  const active = [...document.querySelectorAll('.tog.active')]
-    .map(b => b.querySelector('.tog-label').textContent);
-  document.getElementById('togStatus').textContent =
-    active.length ? active.join(' · ') + (active.length === 1 ? ' is active' : ' are active') : 'None active';
+
+function endDrag() {
+  if (!dragItem || !clone) return;
+  list.insertBefore(dragItem, placeholder);
+  dragItem.classList.remove('dragging');
+  placeholder.remove();
+  clone.remove();
+  clone = null; dragItem = null; placeholder = null;
+}
+
+function onMouseDown(e) {
+  startDrag(e.currentTarget, e.clientX, e.clientY);
+  document.addEventListener('mousemove', onMouseMove);
+  document.addEventListener('mouseup', onMouseUp);
+}
+function onMouseMove(e) { moveDrag(e.clientX, e.clientY); }
+function onMouseUp() {
+  endDrag();
+  document.removeEventListener('mousemove', onMouseMove);
+  document.removeEventListener('mouseup', onMouseUp);
+}
+
+function onTouchStart(e) {
+  const t = e.touches[0];
+  startDrag(e.currentTarget, t.clientX, t.clientY);
+  document.addEventListener('touchmove', onTouchMove, { passive: true });
+  document.addEventListener('touchend', onTouchEnd);
+}
+function onTouchMove(e) {
+  const t = e.touches[0];
+  moveDrag(t.clientX, t.clientY);
+}
+function onTouchEnd() {
+  endDrag();
+  document.removeEventListener('touchmove', onTouchMove);
+  document.removeEventListener('touchend', onTouchEnd);
 }
 </script>
 </body>
