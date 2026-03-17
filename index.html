@@ -10,7 +10,12 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap');
 
-* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+* {
+  box-sizing: border-box; margin: 0; padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
 
 html, body {
   width: 100%; height: 100%;
@@ -21,223 +26,163 @@ html, body {
 body {
   min-height: 100vh;
   min-height: 100dvh;
-  background:
-    radial-gradient(ellipse at 0% 0%,   #ff6fd8 0%, transparent 50%),
-    radial-gradient(ellipse at 100% 0%,  #3813c2 0%, transparent 50%),
-    radial-gradient(ellipse at 100% 100%, #00c6ff 0%, transparent 50%),
-    radial-gradient(ellipse at 0% 100%,  #4ade80 0%, transparent 50%),
-    #1a0533;
+  background: linear-gradient(135deg, #fbc8ea 0%, #e8b4f8 30%, #c9b8fc 60%, #a5c8ff 100%);
+  position: relative;
 }
+
+/* floating orbs */
+.orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(40px);
+  pointer-events: none;
+  z-index: 0;
+}
+.orb1 { width: 280px; height: 280px; background: radial-gradient(circle, rgba(255,180,230,0.75), rgba(200,150,255,0.4)); top: -60px; left: -60px; }
+.orb2 { width: 240px; height: 240px; background: radial-gradient(circle, rgba(160,190,255,0.7), rgba(200,140,255,0.4)); bottom: 60px; right: -60px; }
+.orb3 { width: 180px; height: 180px; background: radial-gradient(circle, rgba(255,200,240,0.6), rgba(180,160,255,0.3)); top: 42%; left: 50%; transform: translateX(-50%); }
 
 .app {
+  position: relative;
+  z-index: 1;
   min-height: 100vh;
   min-height: 100dvh;
-  padding: 52px 16px 36px;
+  padding: 52px 16px 40px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
-/* header */
-.header {
-  padding: 0 4px 4px;
-}
-.header-title {
-  font-size: 1.8rem;
-  font-weight: 700;
-  color: #fff;
-  letter-spacing: -0.3px;
-}
-.header-sub {
-  font-size: 0.8rem;
-  color: rgba(255,255,255,0.5);
-  font-weight: 400;
-  margin-top: 2px;
-}
+.header { padding: 0 4px 6px; }
+.header-title { font-size: 1.7rem; font-weight: 700; color: #4a2d6e; letter-spacing: -0.3px; }
+.header-sub   { font-size: 0.78rem; color: rgba(100,60,150,0.55); margin-top: 2px; }
 
 /* GLASS CARD */
 .card {
-  background: rgba(255,255,255,0.12);
-  border: 1px solid rgba(255,255,255,0.25);
-  border-radius: 24px;
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
+  background: rgba(255,255,255,0.45);
+  border: 1px solid rgba(255,255,255,0.7);
+  border-radius: 26px;
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
   padding: 20px;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.2);
+  box-shadow: 0 4px 24px rgba(160,100,220,0.1), inset 0 1px 0 rgba(255,255,255,0.8);
 }
 
 .card-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  display: flex; align-items: center; justify-content: space-between;
   margin-bottom: 16px;
 }
-
 .card-title {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: rgba(255,255,255,0.6);
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 1.2px;
+  text-transform: uppercase; color: rgba(100,60,160,0.5);
 }
-
 .card-icon {
-  width: 32px; height: 32px;
-  border-radius: 9px;
-  background: rgba(255,255,255,0.15);
-  border: 1px solid rgba(255,255,255,0.2);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 1rem;
+  width: 30px; height: 30px; border-radius: 9px;
+  background: rgba(180,140,255,0.2); border: 1px solid rgba(180,140,255,0.3);
+  display: flex; align-items: center; justify-content: center; font-size: 0.9rem;
 }
 
-/* ── COUNTER ── */
-.counter-num {
-  font-size: 5rem;
-  font-weight: 700;
-  letter-spacing: -3px;
-  color: #fff;
-  text-align: center;
-  line-height: 1;
-  margin: 4px 0 20px;
+/* ── TIMER ── */
+.timer-display { text-align: center; margin: 4px 0 18px; }
+.timer-num {
+  font-size: 4.2rem; font-weight: 700; letter-spacing: -2px;
+  color: #5b2d8e; line-height: 1; font-variant-numeric: tabular-nums;
   transition: transform 0.12s cubic-bezier(0.34,1.56,0.64,1);
 }
-.counter-num.bump { transform: scale(1.12); }
+.timer-num.bump { transform: scale(1.06); }
+.timer-label { font-size: 0.72rem; color: rgba(100,60,160,0.5); font-weight: 500; margin-top: 4px; letter-spacing: 0.5px; }
 
-.btn-grid-2 {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-.btn-grid-3 {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 10px;
-}
+.btn-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 9px; }
+.btn-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
 
-.glass-btn {
-  background: rgba(255,255,255,0.15);
-  border: 1px solid rgba(255,255,255,0.25);
-  border-radius: 14px;
-  color: #fff;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 1rem;
-  font-weight: 600;
-  padding: 14px 0;
-  cursor: pointer;
-  transition: background 0.15s, transform 0.12s;
-  display: flex; align-items: center; justify-content: center;
-  gap: 6px;
+.pill-btn {
+  background: rgba(180,140,255,0.18); border: 1px solid rgba(180,140,255,0.3);
+  border-radius: 14px; color: #5b2d8e; font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem; font-weight: 700; padding: 13px 0; cursor: pointer;
+  transition: background 0.15s, transform 0.12s, box-shadow 0.15s;
+  display: flex; align-items: center; justify-content: center; gap: 5px;
 }
-.glass-btn:active {
-  background: rgba(255,255,255,0.25);
-  transform: scale(0.95);
-}
-.glass-btn.accent-red    { background: rgba(255,69,58,0.35);   border-color: rgba(255,69,58,0.4); }
-.glass-btn.accent-green  { background: rgba(48,209,88,0.3);    border-color: rgba(48,209,88,0.4); }
-.glass-btn.accent-blue   { background: rgba(10,132,255,0.3);   border-color: rgba(10,132,255,0.4); }
-.glass-btn.accent-yellow { background: rgba(255,214,10,0.25);  border-color: rgba(255,214,10,0.4); }
-.glass-btn.sm { font-size: 0.82rem; padding: 12px 0; }
+.pill-btn:active { transform: scale(0.94); background: rgba(180,140,255,0.32); }
+.pill-btn:disabled { opacity: 0.35; cursor: default; }
+.pill-btn.go    { background: rgba(100,210,150,0.25); border-color: rgba(100,210,150,0.45); color: #1a6640; }
+.pill-btn.stop  { background: rgba(255,100,100,0.2);  border-color: rgba(255,100,100,0.4);  color: #8b1a1a; }
+.pill-btn.reset { background: rgba(180,140,255,0.12); border-color: rgba(180,140,255,0.22); color: rgba(90,45,140,0.55); font-size: 0.78rem; }
 
-/* counter big buttons */
-.glass-btn.big {
-  font-size: 1.6rem;
-  padding: 16px 0;
-  border-radius: 16px;
-}
-
-/* ── DARK MODE ── */
+/* ── APPEARANCE ── */
 .theme-display {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: rgba(255,255,255,0.08);
-  border: 1px solid rgba(255,255,255,0.15);
-  border-radius: 16px;
-  padding: 16px 18px;
-  margin-bottom: 12px;
+  background: rgba(255,255,255,0.5); border: 1px solid rgba(255,255,255,0.7);
+  border-radius: 18px; padding: 14px 16px;
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;
 }
-.theme-emoji { font-size: 2.2rem; }
-.theme-info { }
-.theme-name {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: #fff;
-}
-.theme-hint {
-  font-size: 0.75rem;
-  color: rgba(255,255,255,0.45);
-  margin-top: 2px;
-}
+.theme-name  { font-size: 1rem; font-weight: 700; color: #4a2d6e; }
+.theme-hint  { font-size: 0.72rem; color: rgba(100,60,150,0.45); margin-top: 2px; }
+.theme-emoji { font-size: 2rem; }
+.toggle-row  { display: flex; align-items: center; justify-content: space-between; padding: 0 2px; }
+.toggle-row-label { font-size: 0.8rem; font-weight: 600; color: rgba(90,45,140,0.6); }
 
-/* pill */
-.pill-wrap {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.pill-label {
-  font-size: 0.78rem;
-  color: rgba(255,255,255,0.5);
-  font-weight: 500;
-}
 .pill {
-  width: 52px; height: 30px;
-  border-radius: 999px;
-  background: rgba(255,255,255,0.2);
-  border: 1px solid rgba(255,255,255,0.3);
-  position: relative;
-  cursor: pointer;
-  transition: background 0.25s;
+  width: 50px; height: 28px; border-radius: 999px;
+  background: rgba(180,140,255,0.3); border: 1px solid rgba(180,140,255,0.4);
+  position: relative; cursor: pointer; transition: background 0.25s, border-color 0.25s;
 }
-.pill.on { background: rgba(10,132,255,0.7); border-color: rgba(10,132,255,0.8); }
+.pill.on { background: rgba(130,80,220,0.6); border-color: rgba(130,80,220,0.7); }
 .pill-thumb {
-  position: absolute;
-  top: 3px; left: 3px;
-  width: 22px; height: 22px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  position: absolute; top: 3px; left: 3px; width: 20px; height: 20px;
+  border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(100,50,180,0.25);
   transition: transform 0.25s cubic-bezier(0.4,0,0.2,1);
 }
 .pill.on .pill-thumb { transform: translateX(22px); }
 
 /* ── DRAG & DROP ── */
-.drag-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
+.drag-list { display: flex; flex-direction: column; gap: 8px; }
 .drag-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: rgba(255,255,255,0.1);
-  border: 1px solid rgba(255,255,255,0.18);
-  border-radius: 13px;
-  padding: 11px 14px;
-  cursor: grab;
-  user-select: none;
-  touch-action: none;
-  transition: background 0.15s, transform 0.15s;
+  display: flex; align-items: center; gap: 10px;
+  background: rgba(255,255,255,0.5); border: 1px solid rgba(255,255,255,0.7);
+  border-radius: 15px; padding: 12px 14px;
+  cursor: grab; touch-action: none;
+  transition: background 0.15s, transform 0.2s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s;
+  box-shadow: 0 2px 8px rgba(160,100,220,0.08);
 }
-.drag-item.dragging { opacity: 0.35; transform: scale(0.97); }
-.drag-item.over     { background: rgba(255,255,255,0.22); transform: scale(1.02); }
-.drag-grip  { color: rgba(255,255,255,0.35); font-size: 1rem; }
+.drag-item:active { cursor: grabbing; }
+.drag-item.dragging { opacity: 0.3; transform: scale(0.95); box-shadow: none; }
+.drag-item.over {
+  background: rgba(200,170,255,0.35); border-color: rgba(160,120,240,0.5);
+  transform: scale(1.03); box-shadow: 0 6px 20px rgba(140,90,220,0.2);
+}
+.drag-grip  { font-size: 1rem; color: rgba(140,100,200,0.35); line-height: 1; }
 .drag-emoji { font-size: 1.1rem; }
-.drag-name  { flex: 1; font-size: 0.9rem; font-weight: 600; color: #fff; }
-.drag-pos   { font-size: 0.72rem; font-weight: 700; color: rgba(255,255,255,0.35); }
+.drag-name  { flex: 1; font-size: 0.88rem; font-weight: 600; color: #4a2d6e; }
+.drag-pos   {
+  width: 22px; height: 22px; border-radius: 7px; background: rgba(160,120,240,0.15);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.7rem; font-weight: 700; color: rgba(100,60,160,0.5);
+}
 
 /* ── TOGGLE BUTTONS ── */
-.tog-status {
-  font-size: 0.75rem;
-  color: rgba(255,255,255,0.45);
-  margin-top: 10px;
-  text-align: center;
-  min-height: 18px;
+.tog-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.tog {
+  background: rgba(255,255,255,0.5); border: 1px solid rgba(255,255,255,0.7);
+  border-radius: 16px; padding: 14px 8px 12px; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  transition: background 0.15s, transform 0.15s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.15s;
+  box-shadow: 0 2px 8px rgba(160,100,220,0.06);
 }
+.tog:active { transform: scale(0.93); }
+.tog.active { transform: scale(1.03); box-shadow: 0 6px 20px rgba(140,90,220,0.18); }
+.tog-emoji  { font-size: 1.4rem; }
+.tog-label  { font-size: 0.7rem; font-weight: 700; color: #5b2d8e; letter-spacing: 0.3px; }
+.tog[data-color="pink"].active   { background: rgba(255,150,200,0.35); border-color: rgba(255,150,200,0.5); }
+.tog[data-color="purple"].active { background: rgba(160,100,255,0.25); border-color: rgba(160,100,255,0.45); }
+.tog[data-color="blue"].active   { background: rgba(100,160,255,0.25); border-color: rgba(100,160,255,0.45); }
+.tog[data-color="mint"].active   { background: rgba(100,220,180,0.25); border-color: rgba(100,220,180,0.45); }
+.tog-status { text-align: center; font-size: 0.72rem; font-weight: 500; color: rgba(100,60,160,0.45); margin-top: 10px; min-height: 16px; }
 </style>
 </head>
 <body>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
 <div class="app">
 
   <div class="header">
@@ -245,17 +190,20 @@ body {
     <div class="header-sub">4 interactive widgets</div>
   </div>
 
-  <!-- 1. COUNTER -->
+  <!-- 1. TIMER -->
   <div class="card">
     <div class="card-header">
-      <div class="card-title">Counter</div>
-      <div class="card-icon">🔢</div>
+      <div class="card-title">Timer</div>
+      <div class="card-icon">⏱</div>
     </div>
-    <div class="counter-num" id="counterVal">0</div>
-    <div class="btn-grid-3">
-      <button class="glass-btn big accent-red"   onclick="changeCount(-1)">−</button>
-      <button class="glass-btn sm"               onclick="changeCount(0,true)">Reset</button>
-      <button class="glass-btn big accent-green" onclick="changeCount(1)">+</button>
+    <div class="timer-display">
+      <div class="timer-num" id="timerNum">00:00</div>
+      <div class="timer-label" id="timerLabel">Stopped</div>
+    </div>
+    <div class="btn-row">
+      <button class="pill-btn go"    id="startBtn" onclick="timerStart()">▶ Start</button>
+      <button class="pill-btn stop"  id="stopBtn"  onclick="timerStop()" disabled>■ Stop</button>
+      <button class="pill-btn reset"               onclick="timerReset()">↺ Reset</button>
     </div>
   </div>
 
@@ -272,56 +220,80 @@ body {
       </div>
       <div class="theme-emoji" id="themeEmoji">☀️</div>
     </div>
-    <div class="pill-wrap">
-      <span class="pill-label">Dark</span>
-      <div class="pill" id="pill" onclick="toggleDark()">
-        <div class="pill-thumb"></div>
-      </div>
+    <div class="toggle-row">
+      <span class="toggle-row-label">Dark Mode</span>
+      <div class="pill" id="pill" onclick="toggleDark()"><div class="pill-thumb"></div></div>
     </div>
   </div>
 
-  <!-- 3. REORDER -->
+  <!-- 3. DRAG & DROP -->
   <div class="card">
     <div class="card-header">
       <div class="card-title">Drag & Drop</div>
       <div class="card-icon">↕️</div>
     </div>
     <div class="drag-list" id="dragList">
-      <div class="drag-item" draggable="true"><span class="drag-grip">⠿</span><span class="drag-emoji">🍌</span><span class="drag-name">Banana</span><span class="drag-pos">1</span></div>
-      <div class="drag-item" draggable="true"><span class="drag-grip">⠿</span><span class="drag-emoji">🍒</span><span class="drag-name">Cherry</span><span class="drag-pos">2</span></div>
-      <div class="drag-item" draggable="true"><span class="drag-grip">⠿</span><span class="drag-emoji">🍉</span><span class="drag-name">Melon</span><span class="drag-pos">3</span></div>
-      <div class="drag-item" draggable="true"><span class="drag-grip">⠿</span><span class="drag-emoji">🍑</span><span class="drag-name">Peach</span><span class="drag-pos">4</span></div>
+      <div class="drag-item" draggable="true"><span class="drag-grip">⠿</span><span class="drag-emoji">🍌</span><span class="drag-name">Banana</span><div class="drag-pos">1</div></div>
+      <div class="drag-item" draggable="true"><span class="drag-grip">⠿</span><span class="drag-emoji">🍒</span><span class="drag-name">Cherry</span><div class="drag-pos">2</div></div>
+      <div class="drag-item" draggable="true"><span class="drag-grip">⠿</span><span class="drag-emoji">🍉</span><span class="drag-name">Melon</span><div class="drag-pos">3</div></div>
+      <div class="drag-item" draggable="true"><span class="drag-grip">⠿</span><span class="drag-emoji">🍑</span><span class="drag-name">Peach</span><div class="drag-pos">4</div></div>
     </div>
   </div>
 
-  <!-- 4. TOGGLES -->
+  <!-- 4. TOGGLE BUTTONS -->
   <div class="card">
     <div class="card-header">
       <div class="card-title">Toggle Buttons</div>
-      <div class="card-icon">⚡</div>
+      <div class="card-icon">✦</div>
     </div>
-    <div class="btn-grid-2">
-      <button class="glass-btn accent-red"    data-color="red"    onclick="toggleBtn(this)">🔥 Fire</button>
-      <button class="glass-btn accent-green"  data-color="green"  onclick="toggleBtn(this)">🌿 Chill</button>
-      <button class="glass-btn accent-blue"   data-color="blue"   onclick="toggleBtn(this)">💧 Flow</button>
-      <button class="glass-btn accent-yellow" data-color="yellow" onclick="toggleBtn(this)">⚡ Zap</button>
+    <div class="tog-grid">
+      <button class="tog active" data-color="pink"   onclick="toggleBtn(this)"><span class="tog-emoji">🌸</span><span class="tog-label">Bloom</span></button>
+      <button class="tog"        data-color="purple" onclick="toggleBtn(this)"><span class="tog-emoji">✨</span><span class="tog-label">Glow</span></button>
+      <button class="tog"        data-color="blue"   onclick="toggleBtn(this)"><span class="tog-emoji">💫</span><span class="tog-label">Drift</span></button>
+      <button class="tog"        data-color="mint"   onclick="toggleBtn(this)"><span class="tog-emoji">🌿</span><span class="tog-label">Calm</span></button>
     </div>
-    <div class="tog-status" id="togStatus">Nothing active</div>
+    <div class="tog-status" id="togStatus">Bloom is active</div>
   </div>
 
 </div>
 
 <script>
-// ── COUNTER ──
-let count = 0;
-function changeCount(delta, reset) {
-  count = reset ? 0 : count + delta;
-  const el = document.getElementById('counterVal');
-  el.textContent = count;
-  el.classList.remove('bump');
-  void el.offsetWidth;
-  el.classList.add('bump');
-  setTimeout(() => el.classList.remove('bump'), 180);
+// ── TIMER ──
+let timerInterval = null, timerSeconds = 0, running = false;
+const pad = n => String(n).padStart(2,'0');
+function formatTime(s) {
+  const h = Math.floor(s/3600), m = Math.floor((s%3600)/60), sec = s%60;
+  return h > 0 ? `${pad(h)}:${pad(m)}:${pad(sec)}` : `${pad(m)}:${pad(sec)}`;
+}
+function timerStart() {
+  if (running) return;
+  running = true;
+  document.getElementById('timerLabel').textContent = 'Running…';
+  document.getElementById('startBtn').disabled = true;
+  document.getElementById('stopBtn').disabled = false;
+  timerInterval = setInterval(() => {
+    timerSeconds++;
+    document.getElementById('timerNum').textContent = formatTime(timerSeconds);
+  }, 1000);
+}
+function timerStop() {
+  if (!running) return;
+  running = false;
+  clearInterval(timerInterval);
+  document.getElementById('timerLabel').textContent = 'Paused';
+  document.getElementById('startBtn').disabled = false;
+  document.getElementById('stopBtn').disabled = true;
+}
+function timerReset() {
+  timerStop();
+  timerSeconds = 0;
+  document.getElementById('timerLabel').textContent = 'Stopped';
+  document.getElementById('startBtn').disabled = false;
+  document.getElementById('stopBtn').disabled = true;
+  const el = document.getElementById('timerNum');
+  el.textContent = '00:00';
+  el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump');
+  setTimeout(() => el.classList.remove('bump'), 150);
 }
 
 // ── DARK MODE ──
@@ -332,19 +304,43 @@ function toggleDark() {
   document.getElementById('themeEmoji').textContent = dark ? '🌙' : '☀️';
   const pill = document.getElementById('pill');
   dark ? pill.classList.add('on') : pill.classList.remove('on');
-  // shift bg for dark feel
   document.body.style.background = dark
-    ? 'radial-gradient(ellipse at 0% 0%, #1a0040 0%, transparent 50%), radial-gradient(ellipse at 100% 0%, #0a0020 0%, transparent 50%), radial-gradient(ellipse at 100% 100%, #001030 0%, transparent 50%), radial-gradient(ellipse at 0% 100%, #000820 0%, transparent 50%), #050010'
+    ? 'linear-gradient(135deg, #1e0b35 0%, #150828 40%, #0c1030 70%, #080e20 100%)'
     : '';
+  document.querySelectorAll('.card').forEach(c => {
+    c.style.background    = dark ? 'rgba(50,25,80,0.45)' : '';
+    c.style.borderColor   = dark ? 'rgba(160,120,255,0.2)' : '';
+  });
+  document.querySelectorAll('.drag-item, .theme-display').forEach(c => {
+    c.style.background  = dark ? 'rgba(70,35,110,0.4)' : '';
+    c.style.borderColor = dark ? 'rgba(160,120,255,0.2)' : '';
+  });
+  document.querySelectorAll('.tog').forEach(t => {
+    if (!t.classList.contains('active')) {
+      t.style.background  = dark ? 'rgba(70,35,110,0.35)' : '';
+      t.style.borderColor = dark ? 'rgba(160,120,255,0.2)' : '';
+    }
+  });
+  const textEls = [
+    ...document.querySelectorAll('.header-title'),
+    ...document.querySelectorAll('.theme-name'),
+    ...document.querySelectorAll('.drag-name'),
+    ...document.querySelectorAll('.timer-num'),
+    ...document.querySelectorAll('.tog-label'),
+  ];
+  textEls.forEach(e => e.style.color = dark ? '#e8d5ff' : '');
 }
 
 // ── DRAG & DROP ──
 const list = document.getElementById('dragList');
-let dragSrc = null, touchTarget = null;
+let dragSrc = null, touchTarget = null, dragClone = null;
+let dragOffsetX = 0, dragOffsetY = 0;
 
+// Desktop
 list.addEventListener('dragstart', e => {
   dragSrc = e.target.closest('.drag-item');
   setTimeout(() => dragSrc && dragSrc.classList.add('dragging'), 0);
+  e.dataTransfer.effectAllowed = 'move';
 });
 list.addEventListener('dragend', () => {
   list.querySelectorAll('.drag-item').forEach(i => i.classList.remove('dragging','over'));
@@ -367,15 +363,40 @@ list.addEventListener('drop', e => {
   }
 });
 
+// Touch — with floating clone
 list.addEventListener('touchstart', e => {
-  dragSrc = e.target.closest('.drag-item');
-  if (dragSrc) dragSrc.classList.add('dragging');
+  const item = e.target.closest('.drag-item');
+  if (!item) return;
+  dragSrc = item;
+  const rect = item.getBoundingClientRect();
+  const touch = e.touches[0];
+  dragOffsetX = touch.clientX - rect.left;
+  dragOffsetY = touch.clientY - rect.top;
+  dragClone = item.cloneNode(true);
+  Object.assign(dragClone.style, {
+    position: 'fixed', width: rect.width+'px',
+    left: rect.left+'px', top: rect.top+'px',
+    zIndex: '1000', pointerEvents: 'none', opacity: '0.92',
+    transform: 'scale(1.05) rotate(1.5deg)',
+    boxShadow: '0 14px 40px rgba(140,90,220,0.35)',
+    borderRadius: '15px',
+    background: 'rgba(220,190,255,0.75)',
+    border: '1px solid rgba(180,140,255,0.6)',
+    backdropFilter: 'blur(20px)', webkitBackdropFilter: 'blur(20px)',
+    transition: 'none',
+  });
+  document.body.appendChild(dragClone);
+  item.classList.add('dragging');
 }, { passive: true });
 
 list.addEventListener('touchmove', e => {
   if (!dragSrc) return;
   e.preventDefault();
   const touch = e.touches[0];
+  if (dragClone) {
+    dragClone.style.left = (touch.clientX - dragOffsetX) + 'px';
+    dragClone.style.top  = (touch.clientY - dragOffsetY) + 'px';
+  }
   const el = document.elementFromPoint(touch.clientX, touch.clientY);
   const t = el && el.closest('.drag-item');
   list.querySelectorAll('.drag-item').forEach(i => i.classList.remove('over'));
@@ -384,6 +405,7 @@ list.addEventListener('touchmove', e => {
 }, { passive: false });
 
 list.addEventListener('touchend', () => {
+  if (dragClone) { dragClone.remove(); dragClone = null; }
   if (dragSrc && touchTarget && touchTarget !== dragSrc) {
     const all = [...list.querySelectorAll('.drag-item')];
     all.indexOf(dragSrc) < all.indexOf(touchTarget)
@@ -402,35 +424,15 @@ function renumber() {
 }
 
 // ── TOGGLE BUTTONS ──
-const activeColors = {
-  red:    'rgba(255,69,58,0.5)',
-  green:  'rgba(48,209,88,0.45)',
-  blue:   'rgba(10,132,255,0.5)',
-  yellow: 'rgba(255,214,10,0.4)',
-};
-const baseColors = {
-  red:    'rgba(255,69,58,0.35)',
-  green:  'rgba(48,209,88,0.3)',
-  blue:   'rgba(10,132,255,0.3)',
-  yellow: 'rgba(255,214,10,0.25)',
-};
-
 function toggleBtn(btn) {
-  const color = btn.dataset.color;
-  const isOn = btn.dataset.on === '1';
-  btn.dataset.on = isOn ? '0' : '1';
-  btn.style.background = isOn ? baseColors[color] : activeColors[color];
-  btn.style.boxShadow  = isOn ? '' : `0 0 18px ${activeColors[color]}`;
-  btn.style.transform  = isOn ? '' : 'scale(1.03)';
+  btn.classList.toggle('active');
   updateTogStatus();
 }
-
 function updateTogStatus() {
-  const labels = [...document.querySelectorAll('[data-color]')]
-    .filter(b => b.dataset.on === '1')
-    .map(b => b.textContent.trim());
+  const active = [...document.querySelectorAll('.tog.active')]
+    .map(b => b.querySelector('.tog-label').textContent);
   document.getElementById('togStatus').textContent =
-    labels.length ? 'Active: ' + labels.join(' · ') : 'Nothing active';
+    active.length ? active.join(' · ') + (active.length === 1 ? ' is active' : ' are active') : 'None active';
 }
 </script>
 </body>
