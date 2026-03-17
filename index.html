@@ -21,7 +21,7 @@
     --text-dark: #3b1f5e;
     --text-mid: #6b47a0;
     --text-light: #a480c8;
-    --inner-glow: inset 0 0 0 1.5px rgba(255,255,255,0.8), inset 0 2px 8px rgba(255,255,255,0.5);
+    --inner-glow: inset 0 0 0 2px rgba(255,255,255,0.95), inset 0 3px 14px rgba(255,255,255,0.7), inset 0 -2px 8px rgba(255,255,255,0.4);
     --shadow: 0 8px 32px rgba(168, 85, 247, 0.15);
   }
 
@@ -78,8 +78,8 @@
     height: 100dvh;
     display: flex;
     flex-direction: column;
-    padding: env(safe-area-inset-top, 16px) 20px env(safe-area-inset-bottom, 16px);
-    max-width: 430px;
+    padding: env(safe-area-inset-top, 16px) 24px env(safe-area-inset-bottom, 16px);
+    max-width: 768px;
     margin: 0 auto;
     overflow-y: auto;
     overflow-x: hidden;
@@ -102,7 +102,7 @@
     letter-spacing: 0.02em;
   }
   .header-time {
-    font-size: 42px;
+    font-size: 62px;
     font-weight: 700;
     color: #fff;
     line-height: 1.1;
@@ -235,8 +235,8 @@
     width: 200px; height: 200px;
     transform: rotate(-90deg);
   }
-  .dial-track { fill: none; stroke: rgba(255,255,255,0.35); stroke-width: 10; }
-  .dial-progress { fill: none; stroke: url(#dialGrad); stroke-width: 10; stroke-linecap: round; transition: stroke-dashoffset 0.3s ease; }
+  .dial-track { fill: none; stroke: rgba(255,255,255,0.25); stroke-width: 10; }
+  .dial-progress { fill: none; stroke: rgba(255,255,255,0.92); stroke-width: 10; stroke-linecap: round; transition: stroke-dashoffset 0.3s ease; }
   .dial-dot {
     position: absolute;
     width: 16px; height: 16px;
@@ -491,8 +491,7 @@
   body.dark .list-widget,
   body.dark .nav-bar {
     background: rgba(80,20,140,0.35);
-    --card-border: rgba(180,120,255,0.3);
-    --inner-glow: inset 0 0 0 1.5px rgba(180,120,255,0.35), inset 0 2px 8px rgba(180,120,255,0.1);
+    --inner-glow: inset 0 0 0 2px rgba(180,120,255,0.5), inset 0 3px 14px rgba(180,120,255,0.2), inset 0 -2px 8px rgba(180,120,255,0.1);
   }
   body.dark .card-label,
   body.dark .timer-title,
@@ -530,9 +529,6 @@
     <div class="header-left">
       <div class="greeting" id="greeting-text">Good Morning!</div>
       <div class="header-time" id="live-clock">00:00</div>
-    </div>
-    <div class="header-right">
-      <svg viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
     </div>
   </div>
 
